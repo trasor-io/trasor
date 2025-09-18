@@ -8,35 +8,35 @@ const demoSteps = [
     title: "1. Quick Registration",
     description: "Sign up in under 30 seconds with email verification. No credit card required for the free tier with 1,000 logs per month.",
     screenshotAlt: "Trasor.io registration page showing simple email signup form with enterprise-grade security options",
-    screenshotPlaceholder: "📝 Registration Page Screenshot"
+    screenshotSrc: "/screenshots/register-page.png"
   },
   {
     icon: Eye,
     title: "2. Instant Dashboard Access",
     description: "View your real-time audit trail with cryptographic integrity verification, activity timelines, and threat detection alerts.",
     screenshotAlt: "Trasor.io dashboard displaying audit logs, chain integrity status, and real-time monitoring widgets",
-    screenshotPlaceholder: "📊 Dashboard Overview Screenshot"
+    screenshotSrc: "/screenshots/dashboard-page.png"
   },
   {
     icon: Shield,
     title: "3. AI Antivirus Protection",
     description: "Monitor prompt injection attempts, role-based access violations, and security anomalies with our AI-powered threat detection.",
     screenshotAlt: "Trasor.io security features page showing AI antivirus dashboard with threat detection and prompt injection scanning",
-    screenshotPlaceholder: "🛡️ Security Features Screenshot"
+    screenshotSrc: "/screenshots/dashboard-page.png"
   },
   {
     icon: Code,
     title: "4. Simple Integration",
     description: "Add our Python or Node.js SDK to your AI agents in minutes. One line of code starts logging immutable audit trails.",
     screenshotAlt: "Trasor.io API documentation showing Python and Node.js SDK integration examples with code snippets",
-    screenshotPlaceholder: "💻 Integration Guide Screenshot"
+    screenshotSrc: "/screenshots/login-page.png"
   },
   {
     icon: BarChart3,
     title: "5. Scale with Confidence",
     description: "Choose from flexible pricing tiers designed for teams of all sizes, from startups to enterprise deployments.",
     screenshotAlt: "Trasor.io pricing page displaying different plans from free tier to enterprise with feature comparisons",
-    screenshotPlaceholder: "💰 Pricing Plans Screenshot"
+    screenshotSrc: "/screenshots/final-home-page.png"
   }
 ];
 
@@ -131,27 +131,22 @@ export default function DemoSection() {
                 )}
               </div>
 
-              {/* Screenshot Placeholder */}
+              {/* Screenshot */}
               <div className="flex-1 w-full">
                 <div 
-                  className="relative bg-neutral-100 border-2 border-dashed border-neutral-300 rounded-lg p-8 text-center min-h-[300px] flex flex-col items-center justify-center transition-colors hover:bg-neutral-50"
+                  className="relative rounded-lg overflow-hidden shadow-lg border border-neutral-200 bg-white dark:bg-gray-800 dark:border-gray-700 transition-shadow hover:shadow-xl"
                   data-testid={`demo-screenshot-${index + 1}`}
                 >
-                  <div className="text-6xl mb-4 opacity-60">
-                    {step.screenshotPlaceholder.split(' ')[0]}
-                  </div>
-                  <h4 className="text-lg font-medium text-neutral-700 mb-2">
-                    {step.screenshotPlaceholder}
-                  </h4>
-                  <p className="text-sm text-neutral-500 max-w-sm mx-auto leading-relaxed">
-                    {step.screenshotAlt}
-                  </p>
+                  <img
+                    src={step.screenshotSrc}
+                    alt={step.screenshotAlt}
+                    className="w-full h-auto object-cover"
+                    loading="lazy"
+                    style={{ maxHeight: '400px', objectFit: 'cover' }}
+                  />
                   
                   {/* Corner indicator */}
-                  <div className="absolute top-3 right-3 w-3 h-3 bg-accent rounded-full opacity-50"></div>
-                  
-                  {/* Decorative elements */}
-                  <div className="absolute -z-10 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-gradient-to-br from-primary/5 to-accent/5 rounded-full blur-xl"></div>
+                  <div className="absolute top-3 right-3 w-3 h-3 bg-accent rounded-full opacity-75 shadow-sm"></div>
                 </div>
               </div>
             </div>
