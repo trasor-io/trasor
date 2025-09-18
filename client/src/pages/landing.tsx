@@ -5,6 +5,7 @@ import FeaturesSection from "@/components/FeaturesSection";
 import A2AEnhancementSection from "@/components/A2AEnhancementSection";
 import IntegrationShowcaseSection from "@/components/IntegrationShowcaseSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
+import DemoSection from "@/components/DemoSection";
 import ComplianceSection from "@/components/ComplianceSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import AcademySection from "@/components/AcademySection";
@@ -34,6 +35,7 @@ export default function Landing() {
       <A2AEnhancementSection />
       <IntegrationShowcaseSection />
       <HowItWorksSection />
+      <DemoSection />
       <ComplianceSection />
       <TestimonialsSection />
       <AcademySection />
