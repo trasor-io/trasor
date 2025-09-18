@@ -320,7 +320,7 @@ export default function RegisterPage() {
                     ) : (
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="h-4 w-4" />
-                        Create Account - Free Trial
+                        Create your FREE Account
                       </div>
                     )}
                   </Button>
