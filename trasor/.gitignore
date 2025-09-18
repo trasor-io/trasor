@@ -22,3 +22,8 @@ dist/
 *.egg-info/
 build/
 dist/
+
+# Python build artefacts
+*.egg-info/
+build/
+dist/
