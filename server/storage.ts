@@ -14,6 +14,7 @@ export interface IStorage {
   updateUserEarlyTesterStatus(userId: number, earlyTester: boolean, trialExpirationDate: Date | null): Promise<User>;
   updateUserStripeInfo(userId: number, stripeCustomerId: string, stripeSubscriptionId: string, plan: string): Promise<User>;
   updateUserPlan(userId: number, plan: string): Promise<User>;
+  updateUserPassword(userId: number, password: string): Promise<User>;
   sessionStore: any;
   
   // Audit log operations
@@ -230,6 +231,18 @@ export class MemStorage implements IStorage {
       throw new Error('User not found');
     }
     user.plan = plan;
+    this.users.set(userId, user);
+    return user;
+  }
+
+  async updateUserPassword(userId: number, password: string): Promise<User> {
+    const user = this.users.get(userId);
+    if (!user) {
+      throw new Error('User not found');
+    }
+    // Hash the password before storing
+    const hashedPassword = await bcrypt.hash(password, 10);
+    user.password = hashedPassword;
     this.users.set(userId, user);
     return user;
   }
@@ -919,6 +932,17 @@ export class DatabaseStorage implements IStorage {
     const [user] = await db
       .update(users)
       .set({ plan })
+      .where(eq(users.id, userId))
+      .returning();
+    return user;
+  }
+
+  async updateUserPassword(userId: number, password: string): Promise<User> {
+    // Hash the password before storing
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const [user] = await db
+      .update(users)
+      .set({ password: hashedPassword })
       .where(eq(users.id, userId))
       .returning();
     return user;

@@ -5,7 +5,8 @@ import session from "express-session";
 import bcrypt from "bcrypt";
 import { storage } from "./storage";
 import { User as SelectUser } from "@shared/schema";
-import { sendRegisterWelcomeEmail } from "./email";
+import { sendRegisterWelcomeEmail, sendPasswordResetEmail } from "./email";
+import { randomBytes } from "crypto";
 
 declare global {
   namespace Express {
@@ -204,5 +205,144 @@ export function setupAuth(app: Express) {
       trialExpirationDate: req.user!.trialExpirationDate,
       plan: req.user!.plan || 'free'
     });
+  });
+
+  // Forgot password endpoint
+  app.post("/api/v1/auth/forgot-password", async (req, res) => {
+    try {
+      const { email } = req.body;
+      
+      if (!email) {
+        return res.status(400).json({ message: "Email is required" });
+      }
+
+      // Always return success to prevent user enumeration
+      // Check if user exists internally
+      const user = await storage.getUserByEmail(email.toLowerCase());
+      
+      if (user) {
+        // Generate reset token
+        const token = randomBytes(32).toString('hex');
+        const expiresAt = new Date();
+        expiresAt.setMinutes(expiresAt.getMinutes() + 45); // 45-minute expiration
+
+        // Store the reset token using magic login links table
+        await storage.createMagicLoginLink({
+          userId: user.id,
+          token,
+          expiresAt,
+        });
+
+        // Send password reset email
+        try {
+          await sendPasswordResetEmail({
+            email: user.email,
+            fullName: user.fullName,
+            resetToken: token,
+          });
+          console.log(`[Auth] Password reset email sent to ${email}`);
+        } catch (emailError) {
+          console.error('[Auth] Failed to send password reset email:', emailError);
+          // Don't fail the request if email fails - log it but continue
+        }
+      } else {
+        console.log(`[Auth] Password reset requested for non-existent email: ${email}`);
+      }
+
+      // Always return success to prevent user enumeration
+      res.json({ 
+        message: "If an account with that email exists, you'll receive password reset instructions."
+      });
+    } catch (error) {
+      console.error("Forgot password error:", error);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Validate reset token endpoint
+  app.get("/api/v1/auth/validate-reset-token", async (req, res) => {
+    try {
+      const { token } = req.query;
+      
+      if (!token || typeof token !== 'string') {
+        return res.status(400).json({ valid: false, message: "Token is required" });
+      }
+
+      // Get the magic login link
+      const magicLink = await storage.getMagicLoginLinkByToken(token);
+      
+      if (!magicLink) {
+        return res.status(400).json({ valid: false, message: "Invalid token" });
+      }
+
+      // Check if token has already been used
+      if (magicLink.usedAt) {
+        return res.status(400).json({ valid: false, message: "Token has already been used" });
+      }
+
+      // Check if token has expired
+      if (new Date() > magicLink.expiresAt) {
+        return res.status(400).json({ valid: false, message: "Token has expired" });
+      }
+
+      // Token is valid
+      res.json({ valid: true });
+    } catch (error) {
+      console.error("Validate reset token error:", error);
+      res.status(500).json({ valid: false, message: "Internal server error" });
+    }
+  });
+
+  // Reset password endpoint
+  app.post("/api/v1/auth/reset-password", async (req, res) => {
+    try {
+      const { token, password } = req.body;
+      
+      if (!token || !password) {
+        return res.status(400).json({ message: "Token and password are required" });
+      }
+
+      if (password.length < 8) {
+        return res.status(400).json({ message: "Password must be at least 8 characters" });
+      }
+
+      // Get the magic login link
+      const magicLink = await storage.getMagicLoginLinkByToken(token);
+      
+      if (!magicLink) {
+        return res.status(400).json({ message: "Invalid or expired reset token" });
+      }
+
+      // Check if token has already been used
+      if (magicLink.usedAt) {
+        return res.status(400).json({ message: "This reset link has already been used" });
+      }
+
+      // Check if token has expired
+      if (new Date() > magicLink.expiresAt) {
+        return res.status(400).json({ message: "Reset link has expired. Please request a new one." });
+      }
+
+      // Get the user
+      const user = await storage.getUser(magicLink.userId);
+      if (!user) {
+        return res.status(400).json({ message: "User not found" });
+      }
+
+      // Update the user's password
+      await storage.updateUserPassword(user.id, password);
+
+      // Mark the magic link as used
+      await storage.markMagicLoginLinkAsUsed(token);
+
+      console.log(`[Auth] Password reset successful for user: ${user.email}`);
+      
+      res.json({ 
+        message: "Password has been reset successfully. You can now sign in with your new password."
+      });
+    } catch (error) {
+      console.error("Reset password error:", error);
+      res.status(500).json({ message: "Internal server error" });
+    }
   });
 }

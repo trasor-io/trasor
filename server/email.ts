@@ -27,6 +27,12 @@ interface RegisterWelcomeEmailData {
   fullName: string;
 }
 
+interface PasswordResetEmailData {
+  email: string;
+  fullName: string;
+  resetToken: string;
+}
+
 export async function sendRegisterWelcomeEmail(data: RegisterWelcomeEmailData): Promise<void> {
   const { email, fullName } = data;
 
@@ -311,5 +317,141 @@ The Trasor.io Team`,
   } catch (error) {
     console.error('[Email] Error sending welcome email:', error);
     // Don't throw - we don't want to block the signup flow
+  }
+}
+
+export async function sendPasswordResetEmail(data: PasswordResetEmailData): Promise<void> {
+  const { email, fullName, resetToken } = data;
+
+  // Production email sending
+  if (!SENDGRID_API_KEY) {
+    console.error('[SendGrid] API key not configured - cannot send email');
+    throw new Error('Email service not configured');
+  }
+
+  const baseUrl = getBaseUrl();
+  const resetLink = `${baseUrl}/reset-password?token=${encodeURIComponent(resetToken)}`;
+
+  const msg = {
+    to: email,
+    from: 'hello@trasor.io',
+    subject: 'Reset your Trasor.io password',
+    text: `Hi ${fullName},
+
+You requested to reset your password for your Trasor.io account.
+
+Click the link below to create a new password:
+${resetLink}
+
+This link will expire in 45 minutes for security reasons.
+
+If you didn't request this password reset, you can safely ignore this email. Your password will remain unchanged.
+
+Need help? Contact us at support@trasor.io
+
+Best regards,
+The Trasor.io Team`,
+    html: `<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+        }
+        h1 {
+            color: #3b82f6;
+            margin-bottom: 10px;
+        }
+        .warning {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .expiry {
+            background-color: #fffbeb;
+            border: 1px solid #fed7aa;
+            color: #d97706;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Password Reset Request</h1>
+        </div>
+        
+        <p>Hi ${fullName},</p>
+        
+        <p>You requested to reset your password for your Trasor.io account.</p>
+        
+        <div style="text-align: center;">
+            <a href="${resetLink}" class="button">Reset Your Password</a>
+        </div>
+        
+        <div class="expiry">
+            <strong>⏰ Important:</strong> This link will expire in 45 minutes for security reasons.
+        </div>
+        
+        <div class="warning">
+            <strong>🔒 Security Notice:</strong> If you didn't request this password reset, you can safely ignore this email. Your password will remain unchanged.
+        </div>
+        
+        <div class="footer">
+            <p>Need help? Contact us at <a href="mailto:support@trasor.io">support@trasor.io</a></p>
+            <p>&copy; 2025 Trasor.io. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>`
+  };
+
+  try {
+    await sgMail.send(msg);
+    console.log(`[Email] Password reset email sent successfully to ${email}`);
+  } catch (error) {
+    console.error('[Email] SendGrid error:', error);
+    throw error;
   }
 }

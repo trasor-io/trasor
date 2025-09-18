@@ -223,6 +223,7 @@ export default function LoginPage() {
                     type="submit" 
                     className="w-full h-11 bg-blue-600 hover:bg-blue-700 text-white font-medium" 
                     disabled={loginMutation.isPending}
+                    data-testid="button-login"
                   >
                     {loginMutation.isPending ? (
                       <>
@@ -233,6 +234,18 @@ export default function LoginPage() {
                       "Sign In to Dashboard"
                     )}
                   </Button>
+
+                  <div className="text-center">
+                    <Button
+                      type="button"
+                      variant="link"
+                      className="text-sm text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 p-0 h-auto"
+                      onClick={() => setLocation("/forgot-password")}
+                      data-testid="link-forgot-password"
+                    >
+                      Forgot your password?
+                    </Button>
+                  </div>
 
                   <div className="text-center text-sm text-gray-600 dark:text-gray-400">
                     Don't have an account?{" "}
