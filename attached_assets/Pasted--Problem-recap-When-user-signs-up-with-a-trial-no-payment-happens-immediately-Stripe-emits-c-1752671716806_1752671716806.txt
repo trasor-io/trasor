@@ -1,0 +1,118 @@
+🔔 Problem recap:
+When user signs up with a trial, no payment happens immediately.
+
+Stripe emits:
+
+customer.subscription.created at the start of the subscription (when trial begins).
+
+invoice.payment_succeeded after the trial ends and payment occurs.
+
+If you only listen for invoice.paid or payment_succeeded, you’d fail to mark trialing users as “subscribed” immediately after checkout.
+
+✅ Recommended webhook changes patch:
+ts
+Copy
+Edit
+import express from 'express';
+import Stripe from 'stripe';
+import bodyParser from 'body-parser';
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
+  apiVersion: '2023-10-16',
+});
+
+const router = express.Router();
+
+// Stripe requires raw body for signature verification
+router.post('/api/v1/billing/webhook', bodyParser.raw({ type: 'application/json' }), async (req, res) => {
+  const sig = req.headers['stripe-signature'] as string;
+
+  let event: Stripe.Event;
+
+  try {
+    event = stripe.webhooks.constructEvent(req.body, sig, process.env.STRIPE_WEBHOOK_SECRET!);
+  } catch (err) {
+    console.error('Webhook signature verification failed.', err);
+    return res.status(400).send(`Webhook Error: ${err.message}`);
+  }
+
+  switch (event.type) {
+    case 'customer.subscription.created': {
+      const subscription = event.data.object as Stripe.Subscription;
+
+      if (subscription.status === 'trialing') {
+        const userId = subscription.metadata?.userId;
+
+        // 🎯 Mark user as 'subscribed' but 'trialing'
+        await db.users.update({
+          where: { id: userId },
+          data: {
+            subscription_status: 'trialing',
+            stripe_subscription_id: subscription.id,
+            stripe_customer_id: subscription.customer as string,
+          },
+        });
+
+        console.log(`User ${userId} subscription created and marked as trialing`);
+      }
+      break;
+    }
+
+    case 'invoice.payment_succeeded': {
+      const invoice = event.data.object as Stripe.Invoice;
+      const subscriptionId = invoice.subscription as string;
+
+      const user = await db.users.findFirst({ where: { stripe_subscription_id: subscriptionId } });
+      if (user) {
+        // 🎯 Upgrade user from 'trialing' to 'active'
+        await db.users.update({
+          where: { id: user.id },
+          data: { subscription_status: 'active' },
+        });
+
+        console.log(`User ${user.id} subscription activated after trial`);
+      }
+      break;
+    }
+
+    case 'customer.subscription.deleted': {
+      const subscription = event.data.object as Stripe.Subscription;
+      const userId = subscription.metadata?.userId;
+
+      await db.users.update({
+        where: { id: userId },
+        data: { subscription_status: 'inactive' },
+      });
+
+      console.log(`User ${userId} subscription cancelled`);
+      break;
+    }
+
+    // Add other events as needed
+  }
+
+  res.json({ received: true });
+});
+
+export default router;
+🔔 Explanation:
+✅ customer.subscription.created:
+
+Stripe emits this immediately even for trialing subscriptions.
+
+You can recognize this and mark the user as trialing.
+
+✅ invoice.payment_succeeded:
+
+When the first payment actually occurs (post-trial), mark as active.
+
+✅ customer.subscription.deleted:
+
+Catch cancellations.
+
+🔥 Benefits:
+Users with a valid trial get immediate access.
+
+You avoid waiting 7 days to activate user accounts.
+
+Smooth transition from trialing → active upon first payment.

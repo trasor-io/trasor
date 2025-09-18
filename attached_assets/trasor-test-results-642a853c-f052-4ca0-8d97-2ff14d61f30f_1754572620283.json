@@ -1,0 +1,883 @@
+{
+  "session": {
+    "name": "Test 07/08/2025, 14:14:27",
+    "selectedAgents": [
+      "agent_alpha",
+      "agent_beta",
+      "agent_charlie",
+      "agent_delta",
+      "agent_echo"
+    ],
+    "a2aEnabled": true,
+    "apiKey": "trasor_live_517b72d2e5fb21abc3f0584c0c5c817576f4fc373b89d2533144246a02bddc57",
+    "baseUrl": "https://api.trasor.io/v1",
+    "status": "completed",
+    "id": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+    "createdAt": "2025-08-07T13:14:28.825Z",
+    "completedAt": "2025-08-07T13:15:20.636Z"
+  },
+  "results": [
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "1",
+      "source": "system",
+      "action": "test_started",
+      "message": "Test sequence started",
+      "status": "info",
+      "metadata": {
+        "session_id": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+        "selected_agents": [
+          "agent_alpha",
+          "agent_beta",
+          "agent_charlie",
+          "agent_delta",
+          "agent_echo"
+        ],
+        "a2a_enabled": true
+      },
+      "id": "23d80ce5-d590-42cb-9f24-51693f54e72a",
+      "timestamp": "2025-08-07T13:14:29.017Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "2",
+      "source": "agent_alpha",
+      "action": "initialize",
+      "message": "Step 1: Agent initialization and health check",
+      "status": "pending",
+      "metadata": {
+        "action": "initialize",
+        "step": 1
+      },
+      "id": "60053b63-9638-40bd-b3e5-a65800ff8de8",
+      "timestamp": "2025-08-07T13:14:29.190Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "2",
+      "source": "agent_alpha",
+      "action": "initialize",
+      "message": "Agent initialization and health check - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "initialize",
+        "step": 1,
+        "trasor_response": {
+          "id": 659,
+          "timestamp": "2025-08-07T13:14:32.141Z",
+          "agentId": "agent_alpha",
+          "action": "initialize",
+          "data": null,
+          "status": "success",
+          "hash": "1d84ff7b2456391d1de73cc812f782f9ed20a512c9589fb1534069273e65eb56",
+          "previousHash": "1e098b003d6448ab00e2fc84abcb34cc3264fa1bf467e3ca4acd3fa6e5739c42",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "2.49s"
+      },
+      "id": "b9838db2-7e6e-4937-9a37-845e7e9820c6",
+      "timestamp": "2025-08-07T13:14:32.365Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "3",
+      "source": "agent_beta",
+      "action": "initialize",
+      "message": "Step 2: Agent initialization and health check",
+      "status": "pending",
+      "metadata": {
+        "action": "initialize",
+        "step": 2
+      },
+      "id": "559c95b5-38da-48d8-9730-5f50e2a8d23a",
+      "timestamp": "2025-08-07T13:14:33.060Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "3",
+      "source": "agent_beta",
+      "action": "initialize",
+      "message": "Agent initialization and health check - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "initialize",
+        "step": 2,
+        "trasor_response": {
+          "id": 660,
+          "timestamp": "2025-08-07T13:14:35.266Z",
+          "agentId": "agent_beta",
+          "action": "initialize",
+          "data": null,
+          "status": "success",
+          "hash": "bda5e1dad43a3a80aa4b6486f8109960d387aed9cadb3e470cffa039a2bdb073",
+          "previousHash": "1d84ff7b2456391d1de73cc812f782f9ed20a512c9589fb1534069273e65eb56",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "2.10s"
+      },
+      "id": "a135a12f-7199-46cf-be6e-14b81d3232f5",
+      "timestamp": "2025-08-07T13:14:35.474Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "4",
+      "source": "agent_charlie",
+      "action": "initialize",
+      "message": "Step 3: Agent initialization and health check",
+      "status": "pending",
+      "metadata": {
+        "action": "initialize",
+        "step": 3
+      },
+      "id": "8a4c70f9-932f-4efa-8dd1-93597efe0b49",
+      "timestamp": "2025-08-07T13:14:36.158Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "4",
+      "source": "agent_charlie",
+      "action": "initialize",
+      "message": "Agent initialization and health check - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "initialize",
+        "step": 3,
+        "trasor_response": {
+          "id": 661,
+          "timestamp": "2025-08-07T13:14:38.402Z",
+          "agentId": "agent_charlie",
+          "action": "initialize",
+          "data": null,
+          "status": "success",
+          "hash": "caf7381b32fe282a7494de090e94cfa78317e671e652b7e61fb8a25396c06547",
+          "previousHash": "bda5e1dad43a3a80aa4b6486f8109960d387aed9cadb3e470cffa039a2bdb073",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "2.11s"
+      },
+      "id": "b2d28648-2023-43fa-baca-2452e0cb2e40",
+      "timestamp": "2025-08-07T13:14:38.607Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "5",
+      "source": "agent_delta",
+      "action": "initialize",
+      "message": "Step 4: Agent initialization and health check",
+      "status": "pending",
+      "metadata": {
+        "action": "initialize",
+        "step": 4
+      },
+      "id": "c7fe45db-c9b9-4625-8b20-b77e65e244cb",
+      "timestamp": "2025-08-07T13:14:39.277Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "5",
+      "source": "agent_delta",
+      "action": "initialize",
+      "message": "Agent initialization and health check - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "initialize",
+        "step": 4,
+        "trasor_response": {
+          "id": 662,
+          "timestamp": "2025-08-07T13:14:41.129Z",
+          "agentId": "agent_delta",
+          "action": "initialize",
+          "data": null,
+          "status": "success",
+          "hash": "75e60619ea7d46d76623584a7224a1ce96f5d98253821cfcd7d916be6fc2f571",
+          "previousHash": "caf7381b32fe282a7494de090e94cfa78317e671e652b7e61fb8a25396c06547",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "2.29s"
+      },
+      "id": "ea3a8144-cf97-4e98-967e-ba7b97da146c",
+      "timestamp": "2025-08-07T13:14:41.333Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "6",
+      "source": "agent_echo",
+      "action": "initialize",
+      "message": "Step 5: Agent initialization and health check",
+      "status": "pending",
+      "metadata": {
+        "action": "initialize",
+        "step": 5
+      },
+      "id": "3ccf4479-c7a2-4814-8bf9-423fe06827ef",
+      "timestamp": "2025-08-07T13:14:42.013Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "6",
+      "source": "agent_echo",
+      "action": "initialize",
+      "message": "Agent initialization and health check - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "initialize",
+        "step": 5,
+        "trasor_response": {
+          "id": 663,
+          "timestamp": "2025-08-07T13:14:44.378Z",
+          "agentId": "agent_echo",
+          "action": "initialize",
+          "data": null,
+          "status": "success",
+          "hash": "199016a5d49d3ebaacb387d79ba082a44b516621ff2821462c76040643045a05",
+          "previousHash": "75e60619ea7d46d76623584a7224a1ce96f5d98253821cfcd7d916be6fc2f571",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "0.80s"
+      },
+      "id": "87a773f5-3d2d-4430-a362-bbc73850e0ed",
+      "timestamp": "2025-08-07T13:14:44.582Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "7",
+      "source": "agent_alpha",
+      "action": "execute_task",
+      "message": "Step 6: Processing assigned workflow task",
+      "status": "pending",
+      "metadata": {
+        "action": "execute_task",
+        "step": 6
+      },
+      "id": "c9e7e06e-2e5e-4f08-acb2-0427d13ab5db",
+      "timestamp": "2025-08-07T13:14:45.254Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "7",
+      "source": "agent_alpha",
+      "action": "execute_task",
+      "message": "Processing assigned workflow task - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "execute_task",
+        "step": 6,
+        "trasor_response": {
+          "id": 664,
+          "timestamp": "2025-08-07T13:14:47.671Z",
+          "agentId": "agent_alpha",
+          "action": "execute_task",
+          "data": null,
+          "status": "success",
+          "hash": "c7bebaf8ce14e16940d38089b18817be7badac0088413a0d4580dd93c54effed",
+          "previousHash": "199016a5d49d3ebaacb387d79ba082a44b516621ff2821462c76040643045a05",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "1.24s"
+      },
+      "id": "0cdb7eb5-73a3-4d1c-b6ab-472d3f65ebd2",
+      "timestamp": "2025-08-07T13:14:47.879Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "8",
+      "source": "agent_beta",
+      "action": "execute_task",
+      "message": "Step 7: Processing assigned workflow task",
+      "status": "pending",
+      "metadata": {
+        "action": "execute_task",
+        "step": 7
+      },
+      "id": "fe5a2a8d-ce54-4055-bc4e-a3648e7a81e9",
+      "timestamp": "2025-08-07T13:14:48.867Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "8",
+      "source": "agent_beta",
+      "action": "execute_task",
+      "message": "Processing assigned workflow task - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "execute_task",
+        "step": 7,
+        "trasor_response": {
+          "id": 665,
+          "timestamp": "2025-08-07T13:14:50.652Z",
+          "agentId": "agent_beta",
+          "action": "execute_task",
+          "data": null,
+          "status": "success",
+          "hash": "b0b76897c8dfce35badbd3a0bed24a5c06b9f83e5320c7d6e039325ebd87ce61",
+          "previousHash": "c7bebaf8ce14e16940d38089b18817be7badac0088413a0d4580dd93c54effed",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "1.26s"
+      },
+      "id": "6093572b-edba-49f7-919f-ba22bd7c3d78",
+      "timestamp": "2025-08-07T13:14:50.861Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "9",
+      "source": "agent_charlie",
+      "action": "execute_task",
+      "message": "Step 8: Processing assigned workflow task",
+      "status": "pending",
+      "metadata": {
+        "action": "execute_task",
+        "step": 8
+      },
+      "id": "152f9ad3-0464-4016-b715-c94e1dd82b74",
+      "timestamp": "2025-08-07T13:14:51.854Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "9",
+      "source": "agent_charlie",
+      "action": "execute_task",
+      "message": "Processing assigned workflow task - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "execute_task",
+        "step": 8,
+        "trasor_response": {
+          "id": 666,
+          "timestamp": "2025-08-07T13:14:54.037Z",
+          "agentId": "agent_charlie",
+          "action": "execute_task",
+          "data": null,
+          "status": "success",
+          "hash": "4d437330eb7b448a2c6aff1c81d15d9bd2643533f0d97eeddf0f06cc64be61a4",
+          "previousHash": "b0b76897c8dfce35badbd3a0bed24a5c06b9f83e5320c7d6e039325ebd87ce61",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "1.48s"
+      },
+      "id": "4712e5c8-402f-4f68-bfa7-a003a1c8f8cf",
+      "timestamp": "2025-08-07T13:14:54.239Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "10",
+      "source": "agent_delta",
+      "action": "execute_task",
+      "message": "Step 9: Processing assigned workflow task",
+      "status": "pending",
+      "metadata": {
+        "action": "execute_task",
+        "step": 9
+      },
+      "id": "695fdb1a-3012-4994-ad04-ae6c4e2436ed",
+      "timestamp": "2025-08-07T13:14:55.216Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "10",
+      "source": "agent_delta",
+      "action": "execute_task",
+      "message": "Processing assigned workflow task - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "execute_task",
+        "step": 9,
+        "trasor_response": {
+          "id": 667,
+          "timestamp": "2025-08-07T13:14:57.079Z",
+          "agentId": "agent_delta",
+          "action": "execute_task",
+          "data": null,
+          "status": "success",
+          "hash": "dbe619bb9a6050aba9924c40ab5e7994bcc695ca8e50a24699a90a9e356f9bad",
+          "previousHash": "4d437330eb7b448a2c6aff1c81d15d9bd2643533f0d97eeddf0f06cc64be61a4",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "1.39s"
+      },
+      "id": "790f6505-03bb-4bfa-a22f-5514b2b46319",
+      "timestamp": "2025-08-07T13:14:57.284Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "11",
+      "source": "agent_echo",
+      "action": "execute_task",
+      "message": "Step 10: Processing assigned workflow task",
+      "status": "pending",
+      "metadata": {
+        "action": "execute_task",
+        "step": 10
+      },
+      "id": "9b4d8de6-6c6c-4e63-9488-e32b30d15447",
+      "timestamp": "2025-08-07T13:14:58.264Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "11",
+      "source": "agent_echo",
+      "action": "execute_task",
+      "message": "Processing assigned workflow task - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "execute_task",
+        "step": 10,
+        "trasor_response": {
+          "id": 668,
+          "timestamp": "2025-08-07T13:15:00.362Z",
+          "agentId": "agent_echo",
+          "action": "execute_task",
+          "data": null,
+          "status": "success",
+          "hash": "94585a5b6640cd772e10cd28699c643600e7e22d00e02bd6ea7e4b9e1d7b0935",
+          "previousHash": "dbe619bb9a6050aba9924c40ab5e7994bcc695ca8e50a24699a90a9e356f9bad",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "0.79s"
+      },
+      "id": "19ef4e22-af64-4696-9454-bb2c38414340",
+      "timestamp": "2025-08-07T13:15:00.569Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "11",
+      "source": "a2a",
+      "action": "a2a_message_sent",
+      "message": "agent_alpha → agent_beta: Sending coordination message",
+      "status": "pending",
+      "metadata": {
+        "sender": "agent_alpha",
+        "receiver": "agent_beta",
+        "message_type": "coordination"
+      },
+      "id": "1522286e-1d81-45b8-b5b5-6d3578581e5c",
+      "timestamp": "2025-08-07T13:15:01.556Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "11",
+      "source": "a2a",
+      "action": "a2a_message_sent",
+      "message": "A2A message delivery - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "senderId": "agent_alpha",
+        "recipientId": "agent_beta",
+        "trasor_response": {
+          "id": 50,
+          "messageId": "msg_6cb4bdfdbf455487dc7102d3bac1ae6f",
+          "senderId": "agent_alpha",
+          "recipientId": "agent_beta",
+          "action": "coordination_request",
+          "payload": null,
+          "timestamp": "2025-08-07T13:15:02.616Z",
+          "signature": "sig_85a28443916feb16a649c701ff9570e73ed9a214fe6a1323f3619c6b2fb10134",
+          "hash": "33a2a9f40d457439c9440d7e2aa74cf8c701ff1d0091d8ca39466773ab132aad",
+          "previousHash": null,
+          "status": "pending",
+          "userId": 60,
+          "verified": true,
+          "latency": null,
+          "metadata": null,
+          "endpoint_used": "/a2a/send",
+          "message_type": "a2a_protocol"
+        },
+        "message_id": 50,
+        "endpoint_used": "/a2a/send",
+        "protocol": "a2a_protocol"
+      },
+      "id": "d5edd142-6d34-47c6-9951-12c860e324d1",
+      "timestamp": "2025-08-07T13:15:02.968Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "11",
+      "source": "a2a",
+      "action": "a2a_message_sent",
+      "message": "agent_beta → agent_charlie: Sending coordination message",
+      "status": "pending",
+      "metadata": {
+        "sender": "agent_beta",
+        "receiver": "agent_charlie",
+        "message_type": "coordination"
+      },
+      "id": "30848e51-9e60-4fa2-970d-3f8bce36cde7",
+      "timestamp": "2025-08-07T13:15:03.146Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "11",
+      "source": "a2a",
+      "action": "a2a_message_sent",
+      "message": "A2A message delivery - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "senderId": "agent_beta",
+        "recipientId": "agent_charlie",
+        "trasor_response": {
+          "id": 51,
+          "messageId": "msg_47e1d7f7851b57681b2a373ab845796e",
+          "senderId": "agent_beta",
+          "recipientId": "agent_charlie",
+          "action": "coordination_request",
+          "payload": null,
+          "timestamp": "2025-08-07T13:15:04.232Z",
+          "signature": "sig_7c9b4a73659df6d74ddc141e938ca31bb22171dea87e78c9f01a11553155b3a0",
+          "hash": "a604bf32adbdf537536171b8081377be24fa0d3bffb11a9999993eb43ce6797c",
+          "previousHash": null,
+          "status": "pending",
+          "userId": 60,
+          "verified": true,
+          "latency": null,
+          "metadata": null,
+          "endpoint_used": "/a2a/send",
+          "message_type": "a2a_protocol"
+        },
+        "message_id": 51,
+        "endpoint_used": "/a2a/send",
+        "protocol": "a2a_protocol"
+      },
+      "id": "5870f7c0-7d71-411a-97ff-fb0666e24b5a",
+      "timestamp": "2025-08-07T13:15:04.552Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "11",
+      "source": "a2a",
+      "action": "a2a_message_sent",
+      "message": "agent_charlie → agent_delta: Sending coordination message",
+      "status": "pending",
+      "metadata": {
+        "sender": "agent_charlie",
+        "receiver": "agent_delta",
+        "message_type": "coordination"
+      },
+      "id": "17c28856-64d0-4984-b531-830673dbd31d",
+      "timestamp": "2025-08-07T13:15:04.725Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "11",
+      "source": "a2a",
+      "action": "a2a_message_sent",
+      "message": "A2A message delivery - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "senderId": "agent_charlie",
+        "recipientId": "agent_delta",
+        "trasor_response": {
+          "id": 52,
+          "messageId": "msg_20b77db7d786d1b3ac69d00963facec3",
+          "senderId": "agent_charlie",
+          "recipientId": "agent_delta",
+          "action": "coordination_request",
+          "payload": null,
+          "timestamp": "2025-08-07T13:15:05.767Z",
+          "signature": "sig_dd5cd6a38d12ef21a5a9b7ecff9dfdabd0cf1ec7c7b2f608b5a1ebc0cc06d0f3",
+          "hash": "e25d368e3ad4c756bfffcda51b8d6a92f119c68a934683f2232c37f189b684af",
+          "previousHash": null,
+          "status": "pending",
+          "userId": 60,
+          "verified": true,
+          "latency": null,
+          "metadata": null,
+          "endpoint_used": "/a2a/send",
+          "message_type": "a2a_protocol"
+        },
+        "message_id": 52,
+        "endpoint_used": "/a2a/send",
+        "protocol": "a2a_protocol"
+      },
+      "id": "8a358035-b937-43ca-9e21-1f067c4c1bfb",
+      "timestamp": "2025-08-07T13:15:06.092Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "11",
+      "source": "a2a",
+      "action": "a2a_message_sent",
+      "message": "agent_delta → agent_echo: Sending coordination message",
+      "status": "pending",
+      "metadata": {
+        "sender": "agent_delta",
+        "receiver": "agent_echo",
+        "message_type": "coordination"
+      },
+      "id": "4713ba12-9648-4d66-afa8-a99b4f10286f",
+      "timestamp": "2025-08-07T13:15:06.244Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "11",
+      "source": "a2a",
+      "action": "a2a_message_sent",
+      "message": "A2A message delivery - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "senderId": "agent_delta",
+        "recipientId": "agent_echo",
+        "trasor_response": {
+          "id": 53,
+          "messageId": "msg_d30b87c75b668e207a8497be2fdfbd1e",
+          "senderId": "agent_delta",
+          "recipientId": "agent_echo",
+          "action": "coordination_request",
+          "payload": null,
+          "timestamp": "2025-08-07T13:15:07.313Z",
+          "signature": "sig_0ecd7eb0db01fec153bb5d585a1f3574133f11de2f608a218fc19f5e7389300a",
+          "hash": "170ef72e76ab4148c865ba0575ae7dcf71de84c5450203c79f0c4509e11e70ce",
+          "previousHash": null,
+          "status": "pending",
+          "userId": 60,
+          "verified": true,
+          "latency": null,
+          "metadata": null,
+          "endpoint_used": "/a2a/send",
+          "message_type": "a2a_protocol"
+        },
+        "message_id": 53,
+        "endpoint_used": "/a2a/send",
+        "protocol": "a2a_protocol"
+      },
+      "id": "d1de297a-17a8-4b2f-a0b2-8391b9449f61",
+      "timestamp": "2025-08-07T13:15:07.644Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "12",
+      "source": "agent_alpha",
+      "action": "verify_completion",
+      "message": "Step 11: Verifying task completion and status",
+      "status": "pending",
+      "metadata": {
+        "action": "verify_completion",
+        "step": 11
+      },
+      "id": "fb6c2b5d-76c8-4572-b16a-47e10ff2f5c8",
+      "timestamp": "2025-08-07T13:15:07.814Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "12",
+      "source": "agent_alpha",
+      "action": "verify_completion",
+      "message": "Verifying task completion and status - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "verify_completion",
+        "step": 11,
+        "trasor_response": {
+          "id": 673,
+          "timestamp": "2025-08-07T13:15:09.631Z",
+          "agentId": "agent_alpha",
+          "action": "verify_completion",
+          "data": null,
+          "status": "success",
+          "hash": "5f19551b05eb9bfb8d77916a192e0d772026d0670663ca18d847f6496a81f041",
+          "previousHash": "e6939f4aa26d518c8d521bf0291f91831166db1fb071fbfd5d9c5c79af1ac947",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "2.09s"
+      },
+      "id": "acc7c4b4-bf4d-44c9-9b07-8299ab69bbb9",
+      "timestamp": "2025-08-07T13:15:09.848Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "13",
+      "source": "agent_beta",
+      "action": "verify_completion",
+      "message": "Step 12: Verifying task completion and status",
+      "status": "pending",
+      "metadata": {
+        "action": "verify_completion",
+        "step": 12
+      },
+      "id": "fd1763cc-3cb1-4b7a-a9e5-e3f9d20e7cc7",
+      "timestamp": "2025-08-07T13:15:10.416Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "13",
+      "source": "agent_beta",
+      "action": "verify_completion",
+      "message": "Verifying task completion and status - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "verify_completion",
+        "step": 12,
+        "trasor_response": {
+          "id": 674,
+          "timestamp": "2025-08-07T13:15:12.526Z",
+          "agentId": "agent_beta",
+          "action": "verify_completion",
+          "data": null,
+          "status": "success",
+          "hash": "ffa8e378f32eb58e0887af8b094e4126b5da63039ff8aceb26194fac2c5a14e8",
+          "previousHash": "5f19551b05eb9bfb8d77916a192e0d772026d0670663ca18d847f6496a81f041",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "1.08s"
+      },
+      "id": "b12a5725-229a-4645-8933-d3200e53dfbf",
+      "timestamp": "2025-08-07T13:15:12.751Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "14",
+      "source": "agent_charlie",
+      "action": "verify_completion",
+      "message": "Step 13: Verifying task completion and status",
+      "status": "pending",
+      "metadata": {
+        "action": "verify_completion",
+        "step": 13
+      },
+      "id": "ee473591-3ab1-4b71-98f0-0488913a3ad8",
+      "timestamp": "2025-08-07T13:15:13.333Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "14",
+      "source": "agent_charlie",
+      "action": "verify_completion",
+      "message": "Verifying task completion and status - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "verify_completion",
+        "step": 13,
+        "trasor_response": {
+          "id": 675,
+          "timestamp": "2025-08-07T13:15:15.292Z",
+          "agentId": "agent_charlie",
+          "action": "verify_completion",
+          "data": null,
+          "status": "success",
+          "hash": "a73bbeec300d2324ed152bc7f3dfab39125ae9db42151a039d42a5107b80eef6",
+          "previousHash": "ffa8e378f32eb58e0887af8b094e4126b5da63039ff8aceb26194fac2c5a14e8",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "0.69s"
+      },
+      "id": "feec1d3e-f718-431d-b6b7-70e0a0ea521c",
+      "timestamp": "2025-08-07T13:15:15.492Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "15",
+      "source": "agent_delta",
+      "action": "verify_completion",
+      "message": "Step 14: Verifying task completion and status",
+      "status": "pending",
+      "metadata": {
+        "action": "verify_completion",
+        "step": 14
+      },
+      "id": "2da2d4f9-8a02-4249-b7c9-4910ca2506ae",
+      "timestamp": "2025-08-07T13:15:16.068Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "15",
+      "source": "agent_delta",
+      "action": "verify_completion",
+      "message": "Verifying task completion and status - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "verify_completion",
+        "step": 14,
+        "trasor_response": {
+          "id": 676,
+          "timestamp": "2025-08-07T13:15:18.196Z",
+          "agentId": "agent_delta",
+          "action": "verify_completion",
+          "data": null,
+          "status": "success",
+          "hash": "0c738a93af0252dd266dc067cf156c1fe9fea03765c8cc80818cda7ab6054079",
+          "previousHash": "a73bbeec300d2324ed152bc7f3dfab39125ae9db42151a039d42a5107b80eef6",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "2.22s"
+      },
+      "id": "79aefde8-be69-4beb-ba93-076ec97a7d36",
+      "timestamp": "2025-08-07T13:15:18.410Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "16",
+      "source": "agent_echo",
+      "action": "verify_completion",
+      "message": "Step 15: Verifying task completion and status",
+      "status": "pending",
+      "metadata": {
+        "action": "verify_completion",
+        "step": 15
+      },
+      "id": "58a3c831-7362-43b4-9995-b88519f3b39a",
+      "timestamp": "2025-08-07T13:15:18.992Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "16",
+      "source": "agent_echo",
+      "action": "verify_completion",
+      "message": "Verifying task completion and status - SUCCESS",
+      "status": "success",
+      "metadata": {
+        "action": "verify_completion",
+        "step": 15,
+        "trasor_response": {
+          "id": 677,
+          "timestamp": "2025-08-07T13:15:20.477Z",
+          "agentId": "agent_echo",
+          "action": "verify_completion",
+          "data": null,
+          "status": "success",
+          "hash": "0a5ef2e3ee4e97cdfaaec91906c634cbd2d94fabe7c2ea86bc56c7190ceb4ed9",
+          "previousHash": "0c738a93af0252dd266dc067cf156c1fe9fea03765c8cc80818cda7ab6054079",
+          "verified": true,
+          "userId": 60
+        },
+        "execution_time": "2.01s"
+      },
+      "id": "81de72b1-5b1e-4795-9a24-76b1673c3a88",
+      "timestamp": "2025-08-07T13:15:20.676Z"
+    },
+    {
+      "sessionId": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+      "stepNumber": "16",
+      "source": "system",
+      "action": "test_completed",
+      "message": "Test sequence completed successfully",
+      "status": "success",
+      "metadata": {
+        "session_id": "642a853c-f052-4ca0-8d97-2ff14d61f30f",
+        "total_steps": 15,
+        "duration": "Test completed"
+      },
+      "id": "6d77fc52-da00-4d0e-a566-e229deb96e59",
+      "timestamp": "2025-08-07T13:15:21.258Z"
+    }
+  ],
+  "statistics": {
+    "totalSteps": 40,
+    "successCount": 20,
+    "failureCount": 0,
+    "a2aMessageCount": 8
+  },
+  "exported_at": "2025-08-07T13:16:15.174Z"
+}

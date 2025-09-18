@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Background -->
+  <rect width="256" height="256" fill="transparent"/>
+  
+  <!-- Main triangle outline -->
+  <path d="M128 40 L230 200 L26 200 Z" fill="#C0C0C0" stroke="none"/>
+  <path d="M128 60 L210 180 L46 180 Z" fill="white" stroke="none"/>
+  
+  <!-- Left figure (light green) -->
+  <g transform="translate(70, 100)">
+    <!-- Head -->
+    <rect x="16" y="0" width="16" height="16" fill="#90EE90"/>
+    <!-- Body -->
+    <rect x="8" y="16" width="32" height="24" fill="#90EE90"/>
+    <!-- Arms -->
+    <rect x="0" y="20" width="48" height="8" fill="#90EE90"/>
+    <!-- Legs -->
+    <rect x="12" y="40" width="8" height="16" fill="#90EE90"/>
+    <rect x="28" y="40" width="8" height="16" fill="#90EE90"/>
+  </g>
+  
+  <!-- Center figure (dark gray) -->
+  <g transform="translate(112, 110)">
+    <!-- Head -->
+    <rect x="8" y="0" width="16" height="16" fill="#404040"/>
+    <!-- Body -->
+    <rect x="0" y="16" width="32" height="32" fill="#404040"/>
+    <!-- Arms -->
+    <rect x="-8" y="24" width="48" height="8" fill="#404040"/>
+    <!-- Legs -->
+    <rect x="4" y="48" width="8" height="20" fill="#404040"/>
+    <rect x="20" y="48" width="8" height="20" fill="#404040"/>
+  </g>
+  
+  <!-- Right figure (dark green) -->
+  <g transform="translate(154, 100)">
+    <!-- Head -->
+    <rect x="16" y="0" width="16" height="16" fill="#228B22"/>
+    <!-- Body -->
+    <rect x="8" y="16" width="32" height="24" fill="#228B22"/>
+    <!-- Arms -->
+    <rect x="0" y="20" width="48" height="8" fill="#228B22"/>
+    <!-- Legs -->
+    <rect x="12" y="40" width="8" height="16" fill="#228B22"/>
+    <rect x="28" y="40" width="8" height="16" fill="#228B22"/>
+  </g>
+</svg>

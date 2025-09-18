@@ -1,0 +1,89 @@
+# Python SDK files (not for deployment)
+*.py
+setup.py
+pyproject.toml
+requirements.txt
+runtime.txt
+MANIFEST.in
+verify_package.py
+example_usage.py
+seed_demo_data.py
+seed_demo_data_api.py
+simulate_agent_activity.py
+verifikio.py
+uv.lock
+prepare-deployment.sh
+
+# Python build directories
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.cache/
+.pythonlibs/
+
+# Python test directories
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Python package directories
+verifikio/
+trasor/
+python-sdk/
+
+# Python virtual environment and cache files
+.uv/
+.cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+*.so
+.python-version
+
+# UV (Python package manager) files and directories
+.cache/uv/
+**/.cache/uv/
+uv.lock
+**/uv.lock
+
+# Python environment and libs
+.pythonlibs/
+**/.pythonlibs/
+tests/
+**/tests/
+
+# Development files
+.gitignore
+cookies.txt
+CHANGELOG.md
+BADGE_EXAMPLES.md
+PACKAGING_VERIFICATION_REPORT.md
+DEPLOYMENT_FIXES_SUMMARY.md
+agent_api_example.md
+DEPLOYMENT.md
+
+# Attached assets (not needed for deployment)
+attached_assets/
+
+# Node modules are handled separately
+node_modules/
+
+# Additional Python-related exclusions
+*.whl
+*.tar.gz
+.DS_Store
+Thumbs.db
+
+# Deployment configuration files
+deployment.config.js

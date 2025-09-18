@@ -1,0 +1,94 @@
+✅ Goal:
+Only users who provide a valid 6-digit promo code get earlyTester = true and trialExpirationDate = now + 30 days.
+
+All other users should be created as normal but without free access (earlyTester = false).
+
+🔹 Code patch (Node.js + Express + TypeScript example):
+ts
+Copy
+Edit
+// Example snippet for your `POST /register` handler
+
+// Define valid promo codes (hardcoded for MVP)
+const validPromoCodes = new Set([
+  "ABC123",
+  "DEF456",
+  "GHI789"
+]);
+
+app.post("/api/v1/register", async (req, res) => {
+  const { name, email, password, promoCode } = req.body;
+
+  // Basic validation (ensure all fields present etc.)
+  if (!email || !password || !name) {
+    return res.status(400).json({ error: "Missing required fields" });
+  }
+
+  // Check if user already exists
+  const existing = await db.users.findFirst({ where: { email } });
+  if (existing) {
+    return res.status(400).json({ error: "User already exists" });
+  }
+
+  // Validate promo code (optional field)
+  let earlyTester = false;
+  let trialExpirationDate = null;
+
+  if (promoCode && validPromoCodes.has(promoCode)) {
+    earlyTester = true;
+    trialExpirationDate = new Date();
+    trialExpirationDate.setDate(trialExpirationDate.getDate() + 30);
+  }
+
+  // Create user in DB
+  const hashedPassword = await hashPassword(password);
+  const user = await db.users.create({
+    data: {
+      name,
+      email,
+      password: hashedPassword,
+      earlyTester,
+      trialExpirationDate
+    }
+  });
+
+  return res.status(201).json({ message: "Account created", userId: user.id });
+});
+🔔 **Instruction prompt for Claude:
+⚡ Fully polished, ready-to-send prompt:**
+
+📝 Prompt for Claude:
+
+Please fix the backend /register handler so that the earlyTester flag and trialExpirationDate are only set if the user enters a valid promo code.
+
+Add a simple hardcoded list of valid promo codes in the backend:
+
+ts
+Copy
+Edit
+const validPromoCodes = new Set([
+  "ABC123",
+  "DEF456",
+  "GHI789"
+]);
+If the promoCode field in the request body matches one of these codes:
+
+Set earlyTester = true
+
+Set trialExpirationDate = now + 30 days
+
+If no promo code or an invalid one is supplied:
+
+earlyTester must remain false
+
+No trialExpirationDate should be set.
+
+Important:
+
+🔹 The current implementation incorrectly gives all users 30-day access regardless of promo code input — this must be fixed so that the promo code input actually governs eligibility.
+
+🔹 Do not change anything else in the flow — the rest of the registration and validation logic can stay exactly as it is.
+
+🔹 Ensure case sensitivity for promo codes (optional but recommended: trim whitespace on user input).
+
+Please confirm success by showing the updated POST /register handler with this exact logic implemented.

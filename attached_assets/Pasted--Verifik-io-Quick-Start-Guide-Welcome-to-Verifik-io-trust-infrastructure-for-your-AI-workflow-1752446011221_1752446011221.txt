@@ -1,0 +1,92 @@
+📝 Verifik.io Quick Start Guide
+👋 Welcome to Verifik.io — trust infrastructure for your AI workflows.
+
+This page will help you understand what Verifik.io is, what it does, and how you can use it — even if you’re not a developer.
+
+🔍 What is Verifik.io?
+Verifik.io helps you:
+
+Track, verify and prove what your AI agents do
+
+Log every important action securely and immutably
+
+Ensure transparency and auditability for your AI systems
+
+In plain English:
+
+When your AI agents or apps act on your behalf — Verifik.io gives you a record you can trust, review and share. It’s like an audit trail, but built for the AI era.
+
+🚀 What can I do with it?
+✅ For casual users:
+
+Use the web dashboard to view logs in real time
+
+Search and filter logs by agent, action, or time
+
+Check chain integrity to ensure logs have not been tampered with
+
+Export your logs if you need a report
+
+✅ For developers and teams:
+
+API-first: Easily integrate Verifik.io into your apps, bots, or workflows
+
+SDKs available: Python SDK ready out-of-the-box; Node.js and others coming soon
+
+Minimal setup: Most integrations take less than 10 minutes
+
+🧰 How it works technically:
+🔧 1️⃣ SDKs
+
+SDK = Software Development Kit
+
+We provide a ready-made library for Python (and more soon) so you can easily send logs from your app.
+
+Example Python usage:
+
+python
+Copy
+Edit
+from verifikio import VerifikClient
+
+client = VerifikClient(api_key='your-api-key')
+
+client.log_event(
+    agent_name='my-agent',
+    action='file_upload',
+    inputs={'filename': 'report.pdf'},
+    outputs={'status': 'success'},
+    metadata={'workflow_id': 'abc123'}
+)
+🔌 2️⃣ API Endpoints
+Even without SDKs, you can call our API directly:
+
+POST /api/v1/logs → Submit a new log
+
+GET /api/v1/logs → Fetch logs
+
+GET /api/v1/verify → Check hash-chain integrity
+
+All requests authenticate using your API key (you can generate this in your account settings).
+
+🛠️ How to get started:
+✅ Step 1: Create your account and generate your API key
+This key identifies you and ensures secure access.
+
+✅ Step 2: Add logs from your workflow
+If you’re technical, use our SDK or API directly.
+If you’re not, your developer can add this in minutes.
+
+✅ Step 3: Monitor everything in your dashboard
+Once connected, your audit logs appear in the Verifik.io dashboard automatically.
+
+📝 Why this matters:
+🔒 If you’re deploying AI tools, assistants, or automated workflows:
+
+Verifik.io ensures you can prove what they did and when
+
+Ideal for audits, security reviews, compliance (SOC 2, ISO 27001 readiness), or just internal peace of mind
+
+💡 Need help?
+We’re here for both technical and non-technical users.
+If you have questions, feedback, or want help setting up — contact us anytime at support@verifik.io.

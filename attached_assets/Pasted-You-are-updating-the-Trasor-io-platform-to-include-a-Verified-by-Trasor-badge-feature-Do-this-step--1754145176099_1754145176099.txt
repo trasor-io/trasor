@@ -1,0 +1,102 @@
+You are updating the Trasor.io platform to include a Verified by Trasor badge feature.
+Do this step by step, carefully, without breaking existing logging functionality.
+
+Requirements
+Backend (API) Updates
+
+Add a new endpoint:
+
+GET /v1/badge/{agentId}
+
+Returns a signed SVG badge showing verification status.
+
+Accept query parameters:
+
+style (light | dark)
+
+size (small | medium | large)
+
+Badge dynamically reflects the latest chain verification for that agent.
+
+Create a public verification page at:
+
+https://trasor.io/verify/{agentId}
+
+Displays:
+
+Agent ID
+
+Verification status (✔ Verified / ✖ Failed)
+
+Last verified timestamp
+
+Link back to Trasor docs.
+
+Use the existing chain verification logic to power the status.
+
+Dashboard Updates
+
+In the Trasor dashboard:
+
+Add a “Verified by Trasor” section.
+
+Provide downloadable static badges (PNG + SVG).
+
+Provide embed code snippets for the live badge widget, e.g.:
+
+html
+Copy
+Edit
+<script src="https://api.trasor.io/v1/badge.js?agentId=AGENT_ID&style=light&size=medium"></script>
+Ensure each badge links to the public verification page for that agent.
+
+Front-End Widget
+
+Create a small JS script served from /v1/badge.js.
+
+It fetches badge status via /v1/badge/{agentId} and renders the SVG dynamically in the user’s site.
+
+Fallback: if API call fails, display a neutral “Status unavailable” badge.
+
+Security
+
+Badges must be cryptographically signed or served directly from Trasor’s servers (no client-side fakes).
+
+Public verification page ensures authenticity even if badge is screenshotted or copied.
+
+Documentation
+
+Update SDK READMEs (Node.js + Python) to include:
+
+How to embed a live badge.
+
+How to download static badges from dashboard.
+
+Example embed code and screenshots.
+
+Testing
+
+Verify with a sample agent (e.g. analysis-agent).
+
+Confirm badge shows ✔ Verified after successful API logging.
+
+Test fallback display when verification fails.
+
+Important Notes
+Do not remove or alter existing logging endpoints.
+
+Ensure backwards compatibility with current SDKs.
+
+Keep all badges lightweight (<10kb SVG preferred).
+
+Only show “Verified” if hash chain passes integrity checks.
+
+⚡ Deliverables
+
+/v1/badge/{agentId} endpoint with working badge output
+
+/verify/{agentId} public verification page
+
+Dashboard UI section for badges
+
+Updated SDK documentation

@@ -1,0 +1,94 @@
+🔍 Debugging Checklist: Trasor.io A2A Isolation Failures
+1. Confirm the Scope of the Leak
+ Create two test accounts (A and B).
+
+ Log in from different browsers/incognito windows.
+
+ Generate audit logs with Account A only.
+
+ Check if Account B can see them.
+
+✅ If yes → isolation is broken globally.
+
+❌ If no → it may be partial (e.g. tied to workflows or messages only).
+
+2. Check Backend Query Filters
+ Open your A2A API routes for GET /messages, GET /workflows, GET /audit_logs.
+
+ Verify every DB query includes tenant scoping:
+
+sql
+Copy
+Edit
+SELECT * FROM audit_logs 
+WHERE tenant_id = :currentTenant
+ If the filter is missing or uses a static value, you’ve found the problem.
+
+ Pay special attention to new A2A tables: messages, policies, workflows.
+
+3. Review Middleware
+ Ensure A2A routes run through the same authentication & authorisation middleware as legacy audit routes.
+
+ Double‑check that currentTenant or user_id is being passed through the request context.
+
+ If A2A routes bypass auth (common mistake when adding a new router), all logs may appear “global.”
+
+4. Inspect MemStorage Implementation
+ If using Redis, in‑memory dict, or similar for A2A caching:
+
+Confirm keys are namespaced by tenant_id.
+
+python
+Copy
+Edit
+cache.set(f"audit:{tenant_id}:{message_id}", message)
+ Look for generic keys like audit:messages → these would leak data across accounts.
+
+ Flush MemStorage and retest.
+
+5. Test Real‑Time Subscriptions
+ If your A2A dashboard uses WebSockets, SSE, or Pub/Sub:
+
+Check the subscription code.
+
+Ensure clients subscribe only to their tenant stream:
+
+python
+Copy
+Edit
+channel = f"tenant:{tenant_id}:audit"
+ If they’re all listening to a shared channel, every connected user sees all updates.
+
+6. Validate DB Schema Relationships
+ Inspect new A2A tables: messages, policies, workflows.
+
+ Confirm they each have a tenant_id (or user_id) foreign key.
+
+ Run a manual query:
+
+sql
+Copy
+Edit
+SELECT COUNT(*) 
+FROM messages 
+WHERE tenant_id IS NULL;
+If results > 0 → some A2A logs aren’t linked to tenants.
+
+7. Audit Frontend State Handling
+ Review React/Vue/Next.js state management.
+
+ Ensure API calls use the signed‑in user’s auth token.
+
+ Check if the frontend accidentally calls an unscoped endpoint like /audit_logs/all.
+
+ Confirm filters are applied client‑side only after server scoping (client‑side filters are not enough).
+
+8. Security Regression Test
+ After patching, re‑run the test with two accounts.
+
+ Verify no data crosses account boundaries.
+
+ Add automated test cases to CI/CD to catch regressions:
+
+Insert log for Account A → assert it’s invisible to Account B.
+

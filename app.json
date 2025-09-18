@@ -1,0 +1,61 @@
+{
+  "name": "Trasor.io SDK",
+  "description": "Node.js web application for Trasor.io trust infrastructure platform",
+  "keywords": ["nodejs", "express", "react", "trust", "infrastructure"],
+  "website": "https://trasor.io",
+  "repository": "https://github.com/trasor-io/trasor-replit",
+  "logo": "https://trasor.io/logo.png",
+  "success_url": "/",
+  "env": {
+    "NODE_ENV": {
+      "description": "Node.js environment",
+      "value": "production"
+    },
+    "DATABASE_URL": {
+      "description": "PostgreSQL database URL",
+      "required": true
+    },
+    "SENDGRID_API_KEY": {
+      "description": "SendGrid API key for email services",
+      "required": false
+    },
+    "STRIPE_SECRET_KEY": {
+      "description": "Stripe secret key for payments",
+      "required": false
+    },
+    "STRIPE_WEBHOOK_SECRET": {
+      "description": "Stripe webhook secret",
+      "required": false
+    },
+    "ENABLE_A2A": {
+      "description": "Enable A2A Protocol globally for all authenticated tenants",
+      "value": "true",
+      "required": false
+    },
+    "ENABLE_A2A_TENANTS": {
+      "description": "Legacy: Comma-separated list of tenant IDs with A2A Protocol access (deprecated, use ENABLE_A2A instead)",
+      "value": "60",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "scripts": {
+    "prebuild": "npm ci",
+    "build": "npm run build",
+    "start": "npm run start"
+  },
+  "engines": {
+    "node": "20.x",
+    "npm": "10.x"
+  }
+}

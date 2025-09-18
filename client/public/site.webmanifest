@@ -1,0 +1,21 @@
+{
+  "name": "Trasor.io",
+  "short_name": "Trasor",
+  "description": "Trust Infrastructure for AI Workflows",
+  "icons": [
+    {
+      "src": "/trasor-logo.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#228B22",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "/"
+}

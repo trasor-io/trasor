@@ -1,0 +1,61 @@
+Rewrite the onboarding flow for simplicity, clarity, and proper account capture.
+
+🔹 Requirements:
+
+1️⃣ Replace "Get Early Access" email input and associated welcome email completely.
+
+2️⃣ New onboarding starts on the /register page:
+- Capture the following fields:
+  • Full Name (required)
+  • Email Address (required, valid, lowercase)
+  • Password (required, min 8 chars)
+  • Confirm Password (must match Password)
+  • Beta Tester Promo Code (optional, 6-digit alphanumeric)
+
+3️⃣ Backend logic when user submits registration:
+- Validate all fields properly (use Zod or equivalent strict validation).
+- If promo code field is provided:
+   • Check against a list of valid beta tester codes (hardcoded or DB driven).
+   • If valid → mark user with `earlyTester=true` and `trialExpirationDate=now + 30 days`.
+   • If invalid → reject registration with clear error message.
+- If no promo code → register as regular user, normal plans and limits apply.
+
+4️⃣ Immediately after registration:
+- Create user account in DB.
+- Create empty dashboard for them.
+- Generate an API key (store securely, but DO NOT send in email).
+- User should proceed directly to logged-in dashboard after successful registration (no additional login step).
+
+5️⃣ Account dashboard must:
+- Show user’s name prominently.
+- Show clear account status:
+   • Current plan (Free Trial, Starter, Pro, Scale, Tester Trial, etc).
+   • Countdown timer of remaining trial days if `earlyTester=true`.
+- Provide clear upgrade CTA at all times.
+
+6️⃣ Send welcome onboarding email using SendGrid:
+- Friendly, concise onboarding.
+- No API key or sensitive credentials in email.
+- Include links:
+   • Dashboard
+   • API Docs
+   • SDK Quick Start Guides
+   • Support contact.
+
+7️⃣ Optional future improvement (not required now):
+- Admin panel to manage beta tester promo codes easily.
+
+🔹 Constraints:
+- Remove *all* legacy early access email submission code and routes.
+- Remove API key delivery by email entirely.
+- Ensure new user records are correctly written and securely store promo code usage state.
+- Respect existing Stripe plan architecture; paid users and beta testers must be handled correctly.
+
+🔹 UI requirement:
+- Registration page must look clean and modern.
+- Add a small explanatory note under Promo Code input: 
+  “Optional: Enter your 6-digit beta tester code for 30-day free access.”
+
+✅ Deliver end-to-end working implementation without reporting false success.
+✅ Ensure backend and frontend are fully integrated, tested, and functional.
+

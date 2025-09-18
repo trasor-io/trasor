@@ -1,0 +1,65 @@
+🔍 Likely Causes
+1. Broken Multi‑Tenant Isolation
+The audit trail queries aren’t filtering by account_id / tenant_id.
+
+Instead of WHERE account_id = current_user.account_id, the query is returning all rows.
+
+This often happens if you added a new A2A storage layer and forgot to propagate tenant scoping.
+
+2. A2A Protocol Bypassing Auth Middleware
+The new A2A API routes may not be wrapped in the same authentication middleware as your original API.
+
+Result: logs written by A2A calls are “global” instead of user‑scoped.
+
+Could be that A2A events are being inserted without checking which user/tenant triggered them.
+
+3. Shared In‑Memory Storage (MemStorage)
+If you’re caching audit events in a global in‑memory store (like Redis, or worse, a Python dict in FastAPI/Flask), all users hitting the app might see the same buffer.
+
+MemStorage is fast but needs namespace scoping per tenant/session.
+
+4. Incorrect Foreign Key Relationships
+The new A2A tables (messages, policies, workflows) might not link properly to the users or tenants table.
+
+If the join is missing, the dashboard pulls everything.
+
+5. Frontend State Management Bug
+If you added live updates for A2A logs, the client might be subscribing to a global stream (e.g. WebSocket broadcasting all events) instead of a user‑scoped channel.
+
+🛠 Immediate Fixes to Investigate
+Database Queries
+
+Check every A2A SELECT query → confirm it filters by tenant_id or user_id.
+
+sql
+Copy
+Edit
+SELECT * FROM audit_logs WHERE tenant_id = :currentTenant
+If this isn’t in place, everyone sees everything.
+
+Middleware Check
+
+Ensure A2A routes use the same auth/tenant‑scoping middleware as your core logging routes.
+
+MemStorage Namespace
+
+Add per‑tenant namespaces for cached audit logs:
+
+python
+Copy
+Edit
+key = f"audit:{tenant_id}:{log_id}"
+Message Broker Isolation
+
+If you’re using WebSockets, Redis Pub/Sub, or Kafka for live updates, check that subscriptions are filtered by tenant.
+
+Test with Multiple Accounts
+
+Spin up two test accounts and log in via different browsers → see if one can read the other’s A2A logs.
+
+⚠️ Why This Is Dangerous
+Compliance Violation: Exposing audit trails across tenants is a SOC2/ISO deal‑breaker.
+
+Data Breach Risk: If a customer spotted this, you’d have a GDPR issue on your hands.
+
+Trust Hit: For a platform built on trust, this is catastrophic if not fixed quickly.

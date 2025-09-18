@@ -1,0 +1,43 @@
+Trasor.io currently has a read-only A2A Dashboard running safely behind the ENABLE_A2A feature flag, with strict tenant isolation in place. 
+The next milestone is to enable create, update, and delete actions for A2A entities while preserving security and stability.
+
+Requirements:
+
+1. Actions to Enable
+   - Send new A2A messages.
+   - Update message status (e.g. pending, delivered, failed).
+   - Create, update, and delete A2A policies.
+   - Create, update, and delete A2A workflows.
+
+2. Tenant Isolation Rules
+   - Every mutation must validate tenant ownership.
+   - Mutations are only allowed when message.policy.workflow.tenant_id == current_user.tenant_id.
+   - If tenant_id does not match, return "403 Access Denied".
+   - No global updates/deletes allowed.
+
+3. Backend Safeguards
+   - Add explicit tenant_id checks in getA2AMessageById, updateA2AMessageStatus, deleteA2APolicy, updateA2APolicy, updateA2AWorkflow, and deleteA2AWorkflow.
+   - Reject requests where tenant_id is missing or invalid.
+   - Add audit logs for every mutation (who, what, when, status).
+
+4. Dashboard Updates
+   - Re-enable action buttons in the Messages, Policies, and Workflows tabs.
+   - Add confirmation dialogs for delete actions.
+   - Display success/error notifications to users.
+   - Ensure buttons and forms are hidden if ENABLE_A2A=false.
+
+5. Unit & Integration Tests
+   - Test that Tenant A cannot mutate Tenant B’s A2A data.
+   - Test valid tenant mutations succeed.
+   - Test invalid tenant_id returns 403.
+   - Test all mutations are logged in the audit trail.
+
+6. Compliance Alignment
+   - Ensure every mutation is logged immutably with tenant_id, action, and timestamp.
+   - Keep existing SOC2/ISO compliance code intact.
+
+Deliverables:
+- Updated backend routes for all A2A mutations with tenant validation.
+- Updated dashboard UI with working buttons and forms.
+- Full test coverage proving tenant isolation for mutations.
+- Audit logs showing mutation events tied to tenant_id.

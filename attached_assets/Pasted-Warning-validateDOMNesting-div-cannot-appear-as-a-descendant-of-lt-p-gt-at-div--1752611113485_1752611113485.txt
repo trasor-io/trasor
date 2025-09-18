@@ -1,0 +1,43 @@
+Warning: validateDOMNesting(...): <div> cannot appear as a descendant of &lt;p&gt;.
+    at div
+    at Badge (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/src/components/ui/badge.tsx:35:18)
+    at p
+    at div
+    at div
+    at div
+    at div
+    at ApiDocs
+    at div
+    at div
+    at DashboardLayout (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/src/components/DashboardLayout.tsx:21:43)
+    at Route (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=864dd0ce:323:16)
+    at Switch (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=864dd0ce:379:17)
+    at Router
+    at Provider (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-5SZQWSWC.js?v=864dd0ce:48:15)
+    at TooltipProvider (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=864dd0ce:59:5)
+    at AuthProvider (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/src/hooks/use-auth.tsx:26:32)
+    at QueryClientProvider (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js?v=864dd0ce:2805:3)
+    at App
+at div
+at Badge (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/src/components/ui/badge.tsx:35:18)
+at p
+at div
+at div
+at div
+at div
+at ApiDocs
+at div
+at div
+at DashboardLayout (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/src/components/DashboardLayout.tsx:21:43)
+at Route (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=864dd0ce:323:16)
+at Switch (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=864dd0ce:379:17)
+at Router
+at Provider (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-5SZQWSWC.js?v=864dd0ce:48:15)
+at TooltipProvider (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=864dd0ce:59:5)
+at AuthProvider (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/src/hooks/use-auth.tsx:26:32)
+at QueryClientProvider (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js?v=864dd0ce:2805:3)
+at App
+at t.value (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:17465)
+at new t (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:12630)
+at t.value (https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:32766)
+at https://588c1d11-579b-4ff0-a58e-da0c0c3942b2-00-3p7lwnp0ndiny.worf.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:34400

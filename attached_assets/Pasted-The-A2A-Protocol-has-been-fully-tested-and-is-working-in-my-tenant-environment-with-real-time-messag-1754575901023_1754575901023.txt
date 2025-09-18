@@ -1,0 +1,47 @@
+The A2A Protocol has been fully tested and is working in my tenant environment with real-time messaging, audit logging, and tenant isolation.
+
+Now I want to roll out A2A functionality to all tenants in production.
+
+Here’s what you need to do to make A2A Protocol production-ready for everyone:
+
+✅ 1. Enable A2A for All Tenants
+- Remove the ENABLE_A2A_TENANTS allowlist logic.
+- Replace it with a single global feature flag: ENABLE_A2A=true
+- This should unlock A2A features for all authenticated tenants.
+
+✅ 2. Tenant Isolation Must Remain Strict
+- All A2A API routes, WebSocket channels, storage, and dashboard views must remain fully tenant-scoped.
+- Ensure that all routes validate tenant_id === current_user.tenant_id before accessing or returning data.
+- Add tests to confirm cross-tenant access is still blocked.
+
+✅ 3. WebSocket Behaviour
+- Real-time updates for A2A messages, policies, and workflows must broadcast only to each tenant’s isolated channel (tenant:{tenant_id}).
+- Add additional rate-limiting and error handling if needed for scaling.
+
+✅ 4. Dashboard Updates
+- Enable the “A2A Protocol” sidebar and all tabs (Messages, Policies, Workflows) for all tenants.
+- Only show "No data yet" messages when a tenant hasn’t sent or received A2A messages.
+- All dashboard actions should work as expected:
+  - Send A2A message
+  - View status
+  - Create/update/delete policies and workflows
+  - View replayable audit trails
+
+✅ 5. Audit Logging
+- All A2A actions must continue to write to the immutable audit trail.
+- Include metadata: tenant_id, fromAgent, toAgent, action, status, timestamp, and hash_signature (if used).
+
+✅ 6. Configuration & Deployment
+- Update app.json and .env.production to include ENABLE_A2A=true
+- Add metrics to monitor usage: messages/hour, tenants active, A2A failures
+- Alert on anomalies or unexpected traffic spikes
+
+✅ 7. Final Testing
+- Run production tests with 3+ test tenants:
+  - Each can only see and use their own A2A data
+  - WebSocket updates trigger only for matching tenant_id
+  - API requests succeed with valid keys and fail cleanly otherwise
+
+Do not alter existing SOC2/ISO compliance functionality or introduce changes that affect audit log structure.
+
+Once completed, confirm that A2A messaging is now globally enabled and stable across all tenant accounts.

@@ -1,0 +1,48 @@
+# 📦 Python bytecode and cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.mypy_cache/
+.pytest_cache/
+
+# 🐍 Virtual environments (local)
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# 🖥️ Editor/IDE files
+.vscode/
+.idea/
+
+# 🗂️ OS and tooling cruft
+.DS_Store
+Thumbs.db
+
+# 📝 Log and lock files
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# 📈 Coverage output
+lib-cov/
+coverage/
+.nyc_output/
+.coverage
+
+# ⚡ Development caches
+.cache/
+
+# ✅ You *can* optionally ignore tests/ if not needed for deployment:
+# tests/
+
+# ❗ These lines are removed so Replit no longer ignores your SDK core files:
+# setup.py
+# pyproject.toml
+# *.py
+# trasorio/
+

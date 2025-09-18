@@ -1,0 +1,24 @@
+# Node
+node_modules
+pnpm-lock.yaml
+dist
+
+# Python
+.venv
+__pycache__/
+*.egg-info
+build/
+dist/
+
+# Editors/OS
+.DS_Store
+*.log
+
+# Replit
+.replit
+*.replit*
+
+# Python build artefacts
+*.egg-info/
+build/
+dist/

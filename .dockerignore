@@ -1,0 +1,87 @@
+# Node.js deployment - exclude Python components
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python SDK files (not for deployment)
+*.py
+setup.py
+pyproject.toml
+requirements.txt
+runtime.txt
+MANIFEST.in
+uv.lock
+.python-version
+
+# Python build directories
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.cache/
+.pythonlibs/
+
+# Python test directories
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Python package directories
+verifikio/
+trasor/
+python-sdk/
+
+# Python virtual environment and cache files
+.uv/
+.cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+*.so
+
+# Development files
+.git
+.gitignore
+README.md
+CHANGELOG.md
+BADGE_EXAMPLES.md
+PACKAGING_VERIFICATION_REPORT.md
+DEPLOYMENT_FIXES_SUMMARY.md
+DEPLOYMENT.md
+agent_api_example.md
+cookies.txt
+
+# Attached assets (not needed for deployment)
+attached_assets/
+
+# Build artifacts
+*.whl
+*.tar.gz
+dist.zip
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

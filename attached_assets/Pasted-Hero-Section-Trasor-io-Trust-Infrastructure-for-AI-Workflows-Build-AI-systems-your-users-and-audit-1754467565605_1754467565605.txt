@@ -1,0 +1,123 @@
+Hero Section
+Trasor.io — Trust Infrastructure for AI Workflows
+Build AI systems your users and auditors can trust.
+SOC2‑ready, ISO‑aligned, and now enhanced with A2A Protocols for secure agent‑to‑agent communication.
+
+[Start Free Trial] [View API Docs]
+
+✅ Immutable Logs 🛡 SOC2 / ISO27001 Friendly ⚡ Real‑time Insights 🔒 Privacy by Design
+
+Why Trasor.io?
+Because AI agents need more than speed — they need trust.
+
+Trasor.io was built from the ground up for AI developers and teams who require transparency, compliance, and verifiable workflows.
+
+Immutable by Design
+Every log entry is cryptographically linked, forming an unbreakable chain of trust.
+
+API‑First, Developer‑Ready
+Simple REST API and SDKs for Python, Node.js, and more. Integrate in minutes.
+
+Real‑Time Monitoring
+Track agent behaviour, spot anomalies, and audit decisions from one dashboard.
+
+Compliance‑Ready
+Align with SOC2 and ISO27001 standards without reinventing the wheel.
+
+🔥 New: A2A Protocol Layer
+Take Transparency to the Next Level
+
+As agents increasingly collaborate, trust can’t stop at individual logs. Trasor’s A2A Protocol Layer ensures that every agent‑to‑agent interaction is:
+
+🔒 Secure → Authenticated, encrypted, tamper‑proof
+
+🛡 Controlled → Apply communication policies via JSON or no‑code rules
+
+📊 Visible → Live traffic dashboards with success, pending, and failure metrics
+
+🔁 Auditable → Replay entire workflows, step by step
+
+👉 Think of it as HTTPS for multi‑agent ecosystems — secure, verifiable, and auditable.
+
+[See A2A in Action]
+
+Built for AI Frameworks & Builders
+Seamless Integration
+Trasor.io works where you do:
+
+SDKs for CrewAI, LangChain, AutoGPT, Express.js, NestJS
+
+No‑code support for Replit AI, Lovable, Cursor, n8n, Make.com
+
+Webhook logging for full traceability in no‑code workflows
+
+python
+Copy
+Edit
+# Python Quick Start
+from trasor import TrasorClient
+client = TrasorClient("trasor_live_...")
+client.log_event(
+    agent_name="data_processor",
+    action="process_customer_data",
+    status="success"
+)
+[View Integration Guide] [Get API Key]
+
+How Trasor Works (Explained Simply)
+👋 Imagine a team of robot helpers (AI agents) working for you.
+
+They’re fast, but without oversight, you can’t easily answer:
+
+Who did what, and when?
+
+Did they do it correctly?
+
+Can I prove it later?
+
+✅ With Trasor.io, every action is logged in an immutable, tamper‑proof diary.
+If challenged, you can say with confidence:
+"Here’s exactly what happened — and I can prove it."
+
+Compliance Without the Headaches
+Trasor.io is built privacy‑first and compliance‑ready.
+
+SOC2‑ready & ISO27001‑aligned logging
+
+Exportable audit reports
+
+Secure, ephemeral request processing
+
+Zero data sharing, selling, or hidden tracking
+
+Trasor Academy (Coming Soon)
+🎓 Master Multi‑Agent Systems
+A free 8‑hour course covering:
+
+Trust infrastructure & audit trails
+
+Agent coordination strategies
+
+Verification & compliance design
+
+Trasor SDK best practices
+
+[Notify Me About Course]
+
+Trusted by Early Adopters
+“Trasor.io gave us a fast path toward SOC2 readiness for our AI agent platform.”
+— Sarah Chen, CTO
+
+“The immutable logs helped us debug a critical issue in our agent workflow. Invaluable.”
+— Michael Torres, Lead Engineer
+
+“Finally, a solution that understands what AI developers need. Clean API, great docs, just works.”
+— Alex Kim, Founder
+
+Final Call
+Start Building Trust Today
+Join developers making their AI systems transparent, verifiable, and compliant.
+
+[Start Free Trial] [Book a Demo]
+
+Free to start • No credit card required • Privacy‑first

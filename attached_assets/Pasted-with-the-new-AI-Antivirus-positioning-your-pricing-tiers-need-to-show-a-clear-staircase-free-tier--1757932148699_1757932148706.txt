@@ -1,0 +1,123 @@
+with the new AI Antivirus positioning, your pricing tiers need to show a clear staircase: free tier for tinkering, starter for small dev teams, pro for serious adoption, and scale for enterprise governance + compliance. Right now, your tiers are mostly about log volume + support. Let’s reframe them to highlight the security/AV features as the differentiators.
+
+🔑 Principles for Restructuring
+
+Free tier = “try it, test it” — basic audit + taste of AI Antivirus (but no quarantine or advanced alerts).
+
+Starter = “dev team ready” — includes Antivirus scanning (signatures only) + alerts.
+
+Pro = “growing team secure” — adds anomaly detection, quarantine, advanced analytics.
+
+Scale = “enterprise governance” — full compliance (ISO, SOC2), RBAC, SIEM/SOC integrations, unlimited logs.
+
+This way, the AI Antivirus modules become the ladder.
+
+🆓 Free Plan (Always Free)
+
+For pilots, hobby projects, and early testing.
+
+1,000 API logs/month
+
+7-day log retention
+
+Signature scanning (basic AI Antivirus)
+
+Detects common prompt injections
+
+Findings visible in dashboard
+
+“Verified by Trasor” badge (Free)
+
+Full SDK access (Node.js & Python)
+
+One-click no-code integrations
+
+Basic analytics (logs + success rate)
+
+Community email support
+
+👉 Enough to try the Antivirus concept, but not enough to rely on for production.
+
+⚡ Starter Plan — £19/mo
+
+For developers and small teams
+
+5,000 API logs/month
+
+45-day log retention
+
+Full Signature Scanning (AI Antivirus)
+
+Access to updated rule feed
+
+Severity-based threat scoring
+
+Security Alerts (email + dashboard)
+
+Audit chain verification included
+
+Advanced analytics dashboard
+
+Early access to SDK updates
+
+Priority support (email)
+
+👉 Adds full Antivirus scanning + alerts — dev teams can now trust their agent workflows won’t be hijacked.
+
+🛡️ Pro Plan — £49/mo
+
+For startups and growing teams scaling AI use
+
+20,000 API logs/month
+
+90-day log retention
+
+Antivirus + Heuristic Detection
+
+Behavioural anomaly / drift detection
+
+Critical-only quarantine (soft block mode)
+
+Security Alerts (Slack + email)
+
+Audit chain verification
+
+Advanced analytics dashboard (usage + security)
+
+Early access to SDK updates
+
+Priority support (Slack/email)
+
+👉 The “real antivirus” tier — signatures + heuristics + quarantine. Perfect for anyone putting agents into production.
+
+📊 Scale Plan — £149/mo
+
+For enterprises and high-volume teams
+
+100,000 API logs/month
+
+Unlimited log retention
+
+Enterprise Antivirus
+
+Full AV features (signatures + heuristics + quarantine)
+
+Custom quarantine rules
+
+Policy-based access controls (RBAC)
+
+Compliance & Governance
+
+ISO 42001 compliance mapping
+
+SOC2-ready audit trails
+
+Zero-Knowledge Proofs
+
+Usage & Security analytics dashboards
+
+Custom webhook integrations
+
+Dedicated Slack channel & Priority SLA
+
+👉 Adds compliance, governance, and enterprise-grade features. Designed for regulated industries and mission-critical AI deployments.

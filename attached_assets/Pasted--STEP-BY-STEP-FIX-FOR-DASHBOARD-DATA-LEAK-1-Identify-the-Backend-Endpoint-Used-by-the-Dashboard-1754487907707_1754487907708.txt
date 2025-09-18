@@ -1,0 +1,101 @@
+🔧 STEP-BY-STEP FIX FOR DASHBOARD DATA LEAK
+✅ 1. Identify the Backend Endpoint Used by the Dashboard
+Find the exact API endpoint your dashboard is calling to retrieve the logs:
+
+bash
+Copy
+Edit
+GET /audit_logs
+or:
+
+bash
+Copy
+Edit
+GET /logs, /events, /messages
+🔍 Look in the dashboard’s network tab (browser dev tools) and see what the frontend is calling.
+
+✅ 2. Inspect the Backend Route Logic
+Open your server code and locate the function handling this route.
+
+You should see something like:
+
+python
+Copy
+Edit
+@app.get("/audit_logs")
+def get_logs():
+    logs = db.query(Log).all()  # 🚨 THIS IS BAD
+    return logs
+✅ Replace with:
+
+python
+Copy
+Edit
+@app.get("/audit_logs")
+def get_logs(current_user: User = Depends(get_current_user)):
+    logs = db.query(Log).filter(Log.tenant_id == current_user.tenant_id).all()
+    return logs
+❗Make sure you're using current_user.tenant_id or equivalent in every query.
+
+✅ 3. Verify the tenant_id Field Exists in Your Logs Table
+You MUST have a field like this:
+
+sql
+Copy
+Edit
+ALTER TABLE audit_logs ADD COLUMN tenant_id UUID;
+If it’s not there, you’re storing logs globally. Add it now, and update your logging function to include it:
+
+python
+Copy
+Edit
+log = Log(
+    tenant_id=current_user.tenant_id,
+    agent_id="agent_xyz",
+    action="some_action",
+    ...
+)
+✅ 4. Patch the Log Creation Function
+Wherever you’re calling log_event(), check that the tenant_id is being saved.
+
+Example fix:
+
+python
+Copy
+Edit
+def log_event(user, data):
+    new_log = AuditLog(
+        tenant_id=user.tenant_id,  # ✅ Add this
+        agent_id=data["agent_id"],
+        action=data["action"],
+        ...
+    )
+    db.add(new_log)
+✅ 5. Frontend: Don’t Trust Client-Side Filters
+Even if you're filtering logs in the React/Vue app using user.id, it’s meaningless if the server is returning all logs.
+
+Fix must be backend-side only.
+
+✅ 6. Test the Fix With Two Accounts
+Log in to account A and create a few test logs.
+
+Log in to account B and confirm account A’s logs are no longer visible.
+
+🧪 Bonus: Test Script to Catch Future Leaks
+Add a test like this to your suite:
+
+python
+Copy
+Edit
+def test_logs_are_tenant_scoped():
+    logs_tenant_1 = client.get("/audit_logs", headers={"Authorization": "Bearer tenant1_token"})
+    logs_tenant_2 = client.get("/audit_logs", headers={"Authorization": "Bearer tenant2_token"})
+    
+    assert not any(log in logs_tenant_2 for log in logs_tenant_1)
+🚨 Summary
+Action	Status
+Backend routes use .all()	❌ Replace with .filter_by(tenant_id=...)
+tenant_id column in logs table	✅ Required
+log_event() sets tenant_id	✅ Required
+Frontend relies on backend filter	✅ No client-side-only filters
+Test multiple tenants	✅ Mandatory

@@ -1,0 +1,91 @@
+You are updating the Trasor.io SDK and API backend to support auto‑registering agents on their first log entry. This must be implemented carefully to avoid breaking current functionality. Follow these requirements step‑by‑step:
+
+Objective
+
+Modify the /v1/logs endpoint so that when a logEvent request is received with an agentName (or agentId), Trasor automatically creates a new agent entry in the user’s account if that agent does not already exist.
+
+Ensure backward compatibility with current dashboards and SDKs.
+
+Steps
+
+Endpoint Logic Update
+
+In the /v1/logs handler:
+
+On receiving a request, check if agentName exists for the authenticated user.
+
+If it does not exist, automatically create the agent with:
+
+name: agentName
+
+userId: from the authenticated request
+
+createdAt: current timestamp
+
+Default metadata fields (empty object)
+
+Continue processing the log normally after agent creation.
+
+Add a createIfNotExists flag in the request schema (default: true) for explicit control, but assume true if omitted.
+
+Database Update
+
+Ensure the agents table allows dynamic insertions.
+
+Add indexes on (userId, agentName) for fast lookups.
+
+SDK Adjustments
+
+Update both Node.js and Python SDKs so that logEvent calls do not break if the agent doesn’t already exist.
+
+Default behaviour: auto‑register on first log (no extra code required by the user).
+
+Add optional parameter createIfNotExists: false for teams that want strict agent control.
+
+Dashboard Integration
+
+Automatically show newly created agents in the user’s Trasor dashboard after their first log.
+
+Clearly label new agents with a “First Seen” timestamp.
+
+Manual Test Log Button
+
+Keep the button in the UI but relabel it:
+
+From: “Create Log Entry”
+
+To: “Manual Test Log”
+
+Add tooltip: “Normally, agents are auto‑registered on their first event. Use this button only to test connectivity or create a manual test log.”
+
+Testing
+
+Add test cases:
+
+Logging with a brand‑new agentName → agent appears in dashboard automatically.
+
+Logging with an existing agentName → attaches to existing agent.
+
+Setting createIfNotExists: false with an unknown agentName → returns validation error.
+
+Verify no regressions in dashboards or SDK demos.
+
+Documentation Update
+
+Update SDK READMEs (Node.js + Python) to explain:
+
+Agents are automatically created on first use.
+
+Manual creation is optional for advanced users.
+
+How to disable auto‑registration (createIfNotExists: false).
+
+Deliverables
+
+Updated backend /v1/logs route with auto‑register logic.
+
+Updated SDKs (Node.js + Python) supporting this behaviour.
+
+Updated dashboard UI copy for the manual log button.
+
+Updated documentation reflecting the new auto‑register process.

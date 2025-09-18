@@ -1,0 +1,126 @@
+📖 Verifik.io API Documentation
+🚀 Overview
+Verifik.io provides a simple, developer-first API to record, retrieve, and verify audit logs for your AI agent workflows.
+Built for seamless integration with frameworks like CrewAI and LangChain, and designed to support SOC 2 / ISO27001 readiness from Day 1.
+
+All requests and responses are in JSON.
+
+🔑 Base URL
+arduino
+Copy
+Edit
+https://api.verifik.io/v1
+👉 *(For local development use: http://localhost:8000)
+
+🔒 Authentication
+⚠️ Authentication not required in this MVP version (demo-only).
+API key authentication planned for production launch.
+
+📄 Endpoints
+1️⃣ POST /log
+✅ Create a new audit log entry.
+
+Request:
+
+json
+Copy
+Edit
+{
+  "agent_name": "DemoAgent-1",
+  "action": "API call",
+  "inputs": { "example": "input" },
+  "outputs": { "example": "output" },
+  "metadata": { "framework": "CrewAI", "model_version": "v1.2.3" },
+  "workflow_id": "demo-workflow-1",
+  "status": "success"
+}
+Response:
+
+json
+Copy
+Edit
+{
+  "id": 123,
+  "agent_name": "DemoAgent-1",
+  "action": "API call",
+  "timestamp": "2025-07-12T12:34:56Z",
+  "hash": "<hash>",
+  "previous_hash": "<prev_hash>"
+}
+2️⃣ GET /logs
+✅ Retrieve all audit logs (most recent first).
+
+Response:
+
+json
+Copy
+Edit
+[
+  {
+    "id": 123,
+    "agent_name": "DemoAgent-1",
+    "action": "API call",
+    "timestamp": "2025-07-12T12:34:56Z",
+    "status": "success",
+    "workflow_id": "demo-workflow-1"
+  },
+  ...
+]
+3️⃣ GET /logs/{id}
+✅ Retrieve a specific audit log by ID.
+
+Response:
+
+json
+Copy
+Edit
+{
+  "id": 123,
+  "agent_name": "DemoAgent-1",
+  "action": "API call",
+  "timestamp": "2025-07-12T12:34:56Z",
+  "status": "success",
+  "workflow_id": "demo-workflow-1",
+  "hash": "<hash>",
+  "previous_hash": "<prev_hash>"
+}
+4️⃣ GET /verify
+✅ Verify hash chain integrity of all logs.
+
+Response:
+
+json
+Copy
+Edit
+{
+  "verified": true,
+  "total_logs": 123,
+  "failed_ids": []
+}
+🔧 SDK integration
+SDK for Python coming soon (early preview available upon request).
+
+💡 Notes
+Rate limiting: None (MVP stage).
+
+Authentication: Planned for production launch.
+
+Compliance: Designed with SOC 2 / ISO27001 requirements in mind.
+
+👉 For questions or early adopter support, contact support@verifik.io.
+
+✅ Style suggestion for Claude:
+If you want Claude to render this nicely, simply tell it:
+
+markdown
+Copy
+Edit
+Claude:
+
+✅ Next task:
+Create a new `/api` or `/docs` route/page in the Verifik.io app.
+
+- Render the above API documentation content.
+- Use clean typography, consistent with the rest of the app.
+- Ensure proper code block styling (syntax highlighting if supported).
+- Await my review after implementation.

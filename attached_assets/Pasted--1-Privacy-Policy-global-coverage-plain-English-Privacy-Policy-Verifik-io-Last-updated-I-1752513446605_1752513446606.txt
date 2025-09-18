@@ -1,0 +1,121 @@
+📝 1️⃣ Privacy Policy (global coverage / plain-English)
+Privacy Policy — Verifik.io
+Last updated: [Insert date]
+
+At Verifik.io, we respect your privacy. This policy explains what information we collect, how we use it, and your rights.
+
+🔍 What we collect:
+Account info: Name, email (if you sign up)
+
+Audit logs: Data you or your app submits to us
+
+Usage info: IP address, browser type, pages visited (standard analytics)
+
+⚙️ How we use your data:
+To provide our service (audit trails)
+
+To improve our platform
+
+To communicate important updates or security alerts
+
+We never sell your data.
+
+🔒 Security:
+We store your data securely using industry best practices (encryption, access controls).
+
+⚖️ Legal bases for processing (GDPR):
+We process your data under:
+
+Contract: To deliver the service you requested
+
+Legitimate interest: To improve Verifik.io
+
+Consent: When you explicitly provide it (e.g., marketing emails)
+
+🌍 International transfers:
+We may process your data outside your country (e.g., servers in the US).
+If you’re in the EU/UK, we use safeguards (e.g., standard contractual clauses).
+
+👤 Your rights:
+You can request:
+
+Access to your data
+
+Correction
+
+Deletion
+
+Data portability
+
+To object or restrict processing
+
+Contact us: privacy@verifik.io
+
+📅 Data retention:
+We keep your data only as long as needed to provide the service or comply with legal obligations.
+
+📢 CCPA/LGPD/Global:
+If you're a California or Brazil resident, you have similar rights under CCPA and LGPD — and we respect them globally.
+
+📝 2️⃣ Terms of Service
+Terms of Service — Verifik.io
+Last updated: [Insert date]
+
+By using Verifik.io, you agree to these terms.
+
+1️⃣ The service:
+Verifik.io provides audit infrastructure tools, APIs, and dashboards for logging, tracking, and verifying actions.
+
+2️⃣ Your responsibilities:
+Use the service legally
+
+Don’t misuse our API (e.g., spam, illegal data)
+
+Keep your API key secure
+
+3️⃣ Limitations:
+We provide Verifik.io “as is” without warranties
+
+We limit our liability to the amount you paid in the past 12 months (or £0 if free)
+
+4️⃣ Termination:
+We may suspend or terminate your account if you breach these terms.
+
+5️⃣ Governing law:
+These terms are governed by English law. Disputes will be resolved in English courts.
+
+6️⃣ Changes:
+We may update these terms — we’ll notify you if they’re material.
+
+📝 3️⃣ Cookie Policy
+Cookie Policy — Verifik.io
+Last updated: [Insert date]
+
+Verifik.io uses cookies to:
+
+Help our site work properly (essential cookies)
+
+Collect analytics (optional, e.g., Google Analytics)
+
+Consent:
+We only set optional cookies if you accept them. You can manage preferences via our cookie banner.
+
+📝 4️⃣ GDPR compliance statement (optional page)
+Verifik.io and GDPR
+
+We’re committed to GDPR compliance and protecting your rights.
+
+✅ We:
+
+Only collect what we need
+
+Store your data securely
+
+Allow access, correction, deletion upon request
+
+Support data portability
+
+Use safeguards for international transfers
+
+For questions or to exercise your rights, contact: privacy@verifik.io
+

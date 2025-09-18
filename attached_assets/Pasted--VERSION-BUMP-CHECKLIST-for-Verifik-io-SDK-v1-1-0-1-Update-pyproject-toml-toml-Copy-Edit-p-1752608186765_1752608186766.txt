@@ -1,0 +1,90 @@
+✅ VERSION BUMP CHECKLIST for Verifik.io SDK (v1.1.0):
+
+1️⃣ Update pyproject.toml:
+
+toml
+Copy
+Edit
+[project]
+version = "1.1.0"
+2️⃣ Update README.md:
+
+Change version badge to v1.1.0
+
+Confirm all integration instructions are clear
+
+3️⃣ Update CHANGELOG.md (or create if not present):
+
+markdown
+Copy
+Edit
+## [1.1.0] - 2025-07-15
+### Added
+- Enhanced CrewAI integration (`verifikio/integrations/crewai.py`)
+- Enhanced LangChain integration (`verifikio/integrations/langchain.py`)
+- Optional dependencies: `pip install verifikio-sdk[crewai]`, `pip install verifikio-sdk[langchain]`, `pip install verifikio-sdk[all]`
+- Example code and updated docs on SDK page
+
+### Fixed
+- Robust error handling and type hints for new integrations
+
+### Notes
+- No changes to core SDK behavior unless integrations are explicitly used.
+4️⃣ Rebuild distribution files:
+
+sh
+Copy
+Edit
+rm -rf dist/*
+python -m build
+5️⃣ Validate built packages:
+
+sh
+Copy
+Edit
+twine check dist/*
+6️⃣ Upload new release to PyPI:
+
+sh
+Copy
+Edit
+python -m twine upload dist/*
+7️⃣ Verify badges / download stats / docs:
+
+Confirm pip install verifikio-sdk[crewai] works
+
+Confirm pip install verifikio-sdk[langchain] works
+
+Confirm docs show correct info and examples
+
+💡 PUBLICATION PROMPT for Claude:
+
+markdown
+Copy
+Edit
+Please prepare the project for Verifik.io SDK v1.1.0 release:
+
+1. Bump version in pyproject.toml to "1.1.0".
+2. Add changelog entry:
+  ## [1.1.0] - 2025-07-15
+  ### Added
+  - CrewAI and LangChain integrations
+  - Optional dependency installation examples
+  - Example code in README and SDK page
+  ### Notes
+  - No impact on core SDK when integrations not used
+
+3. Ensure README and SDK page reflect v1.1.0 version and correct pip install instructions:
+  - pip install verifikio-sdk[crewai]
+  - pip install verifikio-sdk[langchain]
+  - pip install verifikio-sdk[all]
+
+4. Confirm LICENSE, MIT badge, PyPI badge, download badge all present and correct.
+
+5. Rebuild package with `python -m build`.
+
+6. Validate dist with `twine check dist/*`.
+
+7. Upload new release to PyPI using `python -m twine upload dist/*`.
+
+Ensure everything is production-ready and polished. Let me know when complete.

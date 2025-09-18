@@ -1,0 +1,53 @@
+Trasor.io now supports tenant‑isolated A2A messages, policies, and workflows with create/update/delete enabled behind the ENABLE_A2A flag. 
+The final milestone is to add real-time A2A updates using WebSockets (or SSE) while preserving tenant isolation and SOC2/ISO compliance.
+
+Requirements:
+
+1. Feature Flag
+   - Real-time updates must only run when ENABLE_A2A=true.
+   - If disabled, fallback to standard API polling.
+
+2. WebSocket/SSE Implementation
+   - Create a tenant-scoped channel for each tenant:
+       channel = "tenant:{tenant_id}:a2a"
+   - Ensure clients only subscribe to their own tenant’s channel.
+   - Do not allow global or cross-tenant subscriptions.
+
+3. Tenant Validation
+   - On connection, authenticate the user (via JWT/API key).
+   - Validate tenant_id matches the authenticated user.
+   - Immediately close the connection if invalid.
+
+4. Message Broadcasting
+   - When a new message/policy/workflow event occurs:
+       - Publish to the correct tenant channel only.
+   - Events to include:
+       - Message created / status updated
+       - Policy created/updated/deleted
+       - Workflow created/updated/deleted
+   - Include metadata: tenant_id, action, timestamp, status, hash_signature.
+
+5. Dashboard Updates
+   - In the A2A Dashboard, subscribe to the tenant channel.
+   - Update the Messages, Policies, and Workflows tabs in real-time.
+   - Add color-coded indicators for new events (✅ success, ⚠ warning, ❌ failure).
+   - Ensure reconnection logic if WebSocket drops.
+
+6. Security & Compliance
+   - Log every event broadcast in the immutable audit trail.
+   - Verify signatures/hashes for integrity.
+   - Keep all SOC2/ISO compliance code intact.
+   - Add rate-limiting and anomaly detection for subscriptions.
+
+7. Testing
+   - Test with two tenants:
+       - Tenant A creates/updates/deletes → Tenant B sees nothing.
+       - Tenant A sees updates in real-time on their own dashboard.
+   - Test unauthorized subscriptions → connection denied.
+   - Test fallbacks: when ENABLE_A2A=false, API polling works.
+
+Deliverables:
+- Tenant-scoped WebSocket/SSE implementation.
+- Updated dashboard UI for real-time updates.
+- Backend publishing logic for all A2A events.
+- Comprehensive tests proving tenant isolation and event integrity.

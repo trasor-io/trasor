@@ -1,0 +1,38 @@
+~/workspace/python-sdk$ python -m pip install -U build setuptools wheel
+Requirement already satisfied: build in /home/runner/workspace/.pythonlibs/lib/python3.12/site-packages (1.3.0)
+Requirement already satisfied: setuptools in /nix/store/y0iwy8ma2m45pr23bw4r7lyz69v2b6wf-python3.11-setuptools-80.7.1/lib/python3.11/site-packages (80.7.1.post0)
+Collecting setuptools
+  Downloading setuptools-80.9.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting wheel
+  Downloading wheel-0.45.1-py3-none-any.whl.metadata (2.3 kB)
+Requirement already satisfied: packaging>=19.1 in /home/runner/workspace/.pythonlibs/lib/python3.11/site-packages (from build) (25.0)
+Requirement already satisfied: pyproject_hooks in /home/runner/workspace/.pythonlibs/lib/python3.12/site-packages (from build) (1.2.0)
+Downloading setuptools-80.9.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 13.8 MB/s eta 0:00:00
+Downloading wheel-0.45.1-py3-none-any.whl (72 kB)
+Installing collected packages: wheel, setuptools
+Successfully installed setuptools-80.9.0 wheel-0.45.1
+~/workspace/python-sdk$ rm -rf dist build *.egg-info
+~/workspace/python-sdk$ python -m build --no-isolation
+* Getting build dependencies for sdist...
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+    main()
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+    json_out["return_val"] = hook(**hook_input["kwargs"])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/pyproject_hooks/_in_process/_in_process.py", line 317, in get_requires_for_build_sdist
+    return hook(config_settings)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/setuptools/build_meta.py", line 334, in get_requires_for_build_sdist
+    return self._get_build_requires(config_settings, requirements=[])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+    self.run_setup()
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/setuptools/build_meta.py", line 317, in run_setup
+    exec(code, locals())
+  File "<string>", line 8, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'README.md'
+
+ERROR Backend subprocess exited when trying to invoke get_requires_for_build_sdist
+~/workspace/python-sdk$ 

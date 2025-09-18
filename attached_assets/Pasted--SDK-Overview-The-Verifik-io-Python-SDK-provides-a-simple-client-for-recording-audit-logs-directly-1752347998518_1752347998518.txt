@@ -1,0 +1,95 @@
+🔧 SDK Overview
+The Verifik.io Python SDK provides a simple client for recording audit logs directly from your Python-based AI agents.
+
+📦 Installation
+bash
+Copy
+Edit
+# SDK not yet published — preview only
+# Planned as: pip install verifikio
+🚀 Quickstart Example
+python
+Copy
+Edit
+from verifikio import VerifikClient
+
+client = VerifikClient(base_url="https://api.verifik.io/v1")
+
+response = client.log_event(
+    agent_name="DemoAgent-1",
+    action="API call",
+    inputs={"example": "input"},
+    outputs={"example": "output"},
+    metadata={"framework": "CrewAI", "model_version": "v1.2.3"},
+    workflow_id="demo-workflow-1",
+    status="success"
+)
+
+print("Log created:", response)
+🔑 SDK Class: VerifikClient
+__init__(self, base_url, api_key=None)
+base_url: Verifik.io API base URL.
+
+api_key: Optional API key (not required for MVP demo).
+
+log_event(...)
+agent_name (str): Agent identifier.
+
+action (str): Action performed.
+
+inputs (dict): Inputs data (optional).
+
+outputs (dict): Outputs data (optional).
+
+metadata (dict): Additional context (optional).
+
+workflow_id (str): Workflow group ID (optional).
+
+status (str): Action status ("success", "error", etc.).
+
+Returns: dict containing created log record.
+
+🔒 Authentication note
+Authentication not required for MVP demo.
+API key support coming in production release.
+
+✅ Planned roadmap:
+
+Native support for LangChain and CrewAI callbacks
+
+Async support
+
+Pythonic type hints and docstrings
+
+🔔 Prompt for Claude to add this SDK preview section:
+markdown
+Copy
+Edit
+Claude:
+
+✅ Next task:
+
+Goal:
+Create an "SDK Preview" section on the `/sdk` route/page.
+
+Requirements:
+
+1️⃣ Content:
+- Render the SDK preview as documented above:
+  - Overview paragraph
+  - Planned installation line
+  - Quickstart code example
+  - Method descriptions
+  - Authentication roadmap note
+  - Planned roadmap items
+
+2️⃣ Style:
+- Ensure clean typography and syntax highlighting for code blocks.
+- Consistent styling with landing page and docs section.
+
+3️⃣ Scope control:
+- Do NOT implement real SDK backend logic yet.
+- Await my review after implementation.
+
+Goal:
+Make this SDK preview page look professional and demo-ready so developers know an official Python SDK is planned.

@@ -1,0 +1,82 @@
+Claude:
+
+✅ Next task:
+
+Goal:
+Refactor the /sdk page content so that it correctly reflects the published Node.js SDK (`@verifikio/sdk`) and removes outdated Python SDK preview text.
+
+New page content structure:
+
+🔧 SDK Overview
+The official Verifik.io Node.js SDK makes it simple to integrate audit logging and trust verification into your JavaScript and TypeScript applications.
+
+📦 Installation
+```bash
+npm install @verifikio/sdk
+🚀 Quickstart Example
+
+javascript
+Copy
+Edit
+const { VerifikClient } = require('@verifikio/sdk');
+
+const client = new VerifikClient('verifik_live_xxxxxxxxxxxxx');
+
+async function main() {
+  const response = await client.logEvent({
+    agentName: 'DemoAgent-1',
+    action: 'API call',
+    inputs: { example: 'input' },
+    outputs: { example: 'output' },
+    metadata: { framework: 'CrewAI', modelVersion: 'v1.2.3' },
+    workflowId: 'demo-workflow-1',
+    status: 'success'
+  });
+
+  console.log("Log created:", response);
+}
+
+main();
+🔑 SDK Class: VerifikClient
+
+constructor(apiKey, baseUrl = 'https://api.verifik.io'):
+
+apiKey: Your API key (get from Settings page)
+
+baseUrl: API base URL (optional, defaults to production URL)
+
+logEvent(params):
+
+agentName (string) — required
+
+action (string) — required
+
+inputs, outputs, metadata, workflowId, status (all optional)
+
+Returns: Promise resolving to created log record
+
+✅ Features:
+
+Zero dependencies
+
+Full TypeScript support
+
+Friendly error handling
+
+Example integrations for Express.js and NestJS
+
+👉 See the full documentation on npm:
+Verifik.io SDK on npm
+
+✅ Planned roadmap:
+
+Native support for LangChain and CrewAI
+
+Async batch logging helpers
+
+Retry logic with exponential backoff
+
+Ensure this new content replaces the current placeholder and preview content completely, with correct formatting and mobile-friendly layout.
+
+Goal:
+Provide a polished, production-ready SDK page that matches what is now live and published, clearly guiding developers to adopt the official Node.js SDK.

@@ -1,0 +1,160 @@
+📖 Verifik.io Troubleshooting Guide
+How to diagnose and resolve common issues with your Verifik.io dashboard, API, and agent integrations.
+
+🔧 1️⃣ Agent Logs Not Appearing in Dashboard
+✅ Check the following:
+
+Agent API requests:
+
+Ensure agentId, action, and status fields are being correctly sent in requests.
+
+Example minimal payload:
+
+json
+Copy
+Edit
+{
+  "agentId": "agent1",
+  "action": "startup",
+  "status": "success",
+  "data": "Agent agent1 started at 2025-07-17T13:00:00Z"
+}
+API Key:
+
+Confirm your API key is valid and correctly passed:
+
+makefile
+Copy
+Edit
+Authorization: Bearer <your_api_key>
+API URL:
+
+For production: https://api.verifik.io/v1/logs
+
+Avoid calling localhost endpoints if deployed.
+
+🔧 2️⃣ Dashboard Stats / Logs Not Updating
+✅ Common causes:
+
+Wrong environment:
+
+Ensure the dashboard frontend is pointing at the production API base URL (https://api.verifik.io/v1), not localhost.
+
+Network requests failing silently:
+
+Check the browser console (F12 > Console tab) for network failures or uncaught promise rejections.
+
+🔧 3️⃣ CORS Errors (Access-Control-Allow-Origin)
+✅ Example symptom:
+
+pgsql
+Copy
+Edit
+Access to fetch at 'https://api.verifik.io/v1/stats' from origin 'https://your-app.replit.dev' has been blocked by CORS policy.
+📢 Cause:
+
+CORS (Cross-Origin Resource Sharing) prevents your dashboard from calling an API on a different domain unless that API explicitly allows it.
+
+✅ Resolution:
+
+Call your API from a backend service, not directly from frontend code.
+
+Proxy API requests through your backend or set up correct CORS headers on your API.
+
+If you are using Replit or Vite:
+
+Configure environment-specific API base URLs correctly.
+
+Avoid localhost vs production mismatches.
+
+🔧 4️⃣ SDK Errors (e.g., unexpected keyword arguments)
+✅ Example symptom:
+
+css
+Copy
+Edit
+TypeError: VerifikClient.log_event() got an unexpected keyword argument 'data'
+📢 Cause:
+
+Mismatch between SDK version and API contract.
+
+✅ Resolution:
+
+If using verifikio-sdk[async]:
+
+Call with expected arguments:
+
+python
+Copy
+Edit
+await verifik_client.log_event(
+  agentId="agent1",
+  action="startup",
+  data="Agent started",
+  status="success"
+)
+If calling legacy methods:
+
+Use older signature with agent_name, action, inputs, outputs, metadata.
+
+🔧 5️⃣ Stats API returning unexpected HTML
+✅ Example symptom:
+
+php-template
+Copy
+Edit
+Raw stats response: {'message': '<!DOCTYPE html> ...'}
+📢 Cause:
+
+Calling the wrong API path (/stats instead of /v1/stats).
+
+SDK routing mismatch.
+
+✅ Resolution:
+
+Ensure your SDK or client requests https://api.verifik.io/v1/stats.
+
+Confirm API key is provided for stats endpoint (required for authenticated stats call).
+
+🔧 6️⃣ Network Tab Empty but Console Full of Errors
+✅ Why?
+
+If CORS blocks requests, they might fail before they even hit the remote server — so they won’t show in the Network tab as successful requests.
+
+✅ Resolution:
+
+Always cross-check:
+
+Console tab: for network errors.
+
+Network tab: for actual outgoing requests.
+
+📝 General Debugging Tips:
+Log every outgoing API call including:
+
+Method, URL, headers, payload.
+
+Add debug logging in your SDK wrapper to trace failures.
+
+Validate API key format (no trailing spaces/newlines).
+
+Use curl to check if API responds outside of the dashboard environment:
+
+bash
+Copy
+Edit
+curl -v -H "Authorization: Bearer <api_key>" https://api.verifik.io/v1/stats
+✅ If all else fails:
+
+Check Verifik.io status page (if available).
+
+Contact support with:
+
+API key (last 4 chars only for reference)
+
+Agent IDs involved
+
+Timestamp of failed calls
+
+Full console logs
+

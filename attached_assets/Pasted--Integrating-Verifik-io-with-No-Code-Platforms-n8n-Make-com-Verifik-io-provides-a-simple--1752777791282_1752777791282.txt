@@ -1,0 +1,131 @@
+# 🚀 Integrating Verifik.io with No-Code Platforms (n8n & Make.com)
+
+Verifik.io provides a simple but powerful API that makes it easy to add **trusted audit logging** to your workflows — including those built with no-code platforms like **n8n** and **Make.com**.
+
+This guide shows you exactly how to get up and running.
+
+---
+
+## 🔎 Why integrate Verifik.io with automation platforms?
+
+Example use cases:
+- Log every time an external webhook is received by n8n or Make.
+- Record user actions flowing through your no-code workflows.
+- Maintain an immutable audit trail for operations even if you don't write backend code.
+
+---
+
+## 🔐 Verifik.io API basics
+
+Before you start:
+- **API base URL**: `https://api.verifik.io/v1`
+- **Auth method**: Bearer Token  
+  Your API key is required for all requests:
+Authorization: Bearer YOUR_API_KEY
+
+swift
+Copy
+Edit
+- **Example POST payload** (for `/v1/logs` endpoint):
+```json
+{
+  "agentId": "agent1",
+  "action": "webhook_received",
+  "data": "{\"payload\": \"example\"}",
+  "status": "success"
+}
+🔧 n8n integration step-by-step
+1️⃣ Add an "HTTP Request" node:
+
+Method: POST
+
+URL: https://api.verifik.io/v1/logs
+
+2️⃣ Headers:
+
+json
+Copy
+Edit
+{
+  "Content-Type": "application/json",
+  "Authorization": "Bearer YOUR_API_KEY"
+}
+3️⃣ Body Content:
+Choose "JSON" mode and provide the body:
+
+json
+Copy
+Edit
+{
+  "agentId": "agent1",
+  "action": "webhook_received",
+  "data": "Payload from workflow",
+  "status": "success"
+}
+✅ Dynamic values:
+You can inject dynamic n8n variables like:
+
+json
+Copy
+Edit
+"data": "Webhook received at {{$now}} for {{$json['email']}}"
+4️⃣ Error handling:
+
+Set HTTP Request node to "Continue on Fail" if you want the workflow to proceed even when Verifik.io rejects a log.
+
+🔧 Make.com integration step-by-step
+1️⃣ Add an "HTTP module":
+
+Method: POST
+
+URL: https://api.verifik.io/v1/logs
+
+2️⃣ Headers:
+
+Key	Value
+Content-Type	application/json
+Authorization	Bearer YOUR_API_KEY
+
+3️⃣ Body:
+
+Type: Raw
+
+Content:
+
+json
+Copy
+Edit
+{
+  "agentId": "agent1",
+  "action": "make_event",
+  "data": "Scenario executed for {{email}} at {{now}}",
+  "status": "success"
+}
+✅ Dynamic mapping:
+
+{{email}} and {{now}} pull from scenario variables.
+
+🔥 Example use cases
+Airtable + Verifik.io: Log every record insert to maintain tamper-proof history.
+
+Slack + Verifik.io: Log every Slack notification trigger for compliance auditing.
+
+❓ FAQ
+🔹 Do I need to worry about CORS?
+No. Make.com and n8n operate as server-side environments so there are no browser-origin restrictions.
+
+🔹 Is the Verifik.io API rate-limited?
+Yes. See our API Rate Limits page (link to your actual page here).
+
+🔹 What happens if Verifik.io is temporarily unavailable?
+Make.com and n8n allow retry and error handling policies — configure your workflow to retry or log locally on failure.
+
+🔗 Related links
+Verifik.io API Reference
+
+Example n8n Workflow JSON (optional download link)
+
+Example Make.com Scenario (optional download link)
+
+👉 Questions?
+Join our community Slack or email support@verifik.io — we’re happy to help you automate securely.

@@ -1,0 +1,182 @@
+📖 Verifik.io API Documentation
+Record, retrieve, and verify audit logs for your AI agent workflows.
+
+Verifik.io provides a developer-first API to create immutable audit trails with hash-chain verification.
+Built for seamless integration with AI frameworks like CrewAI and LangChain, and designed to support SOC 2 / ISO27001 compliance readiness from day one.
+
+🔑 Base URL
+arduino
+Copy
+Edit
+https://api.verifik.io/v1
+For local development:
+
+bash
+Copy
+Edit
+http://localhost:5000/api/v1
+🔒 Authentication
+API key required for all POST and authenticated GET requests.
+Public endpoints (GET /logs, GET /verify) do not require authentication.
+
+Header format:
+
+makefile
+Copy
+Edit
+Authorization: Bearer verifik_live_xxxxxxxxxxxxx
+Get your API key from the Settings page.
+
+🧩 Endpoints
+✅ POST /logs — Create a new audit log entry
+Requires Authentication
+
+Request Body:
+
+json
+Copy
+Edit
+{
+  "agent_name": "my-agent",           // Required
+  "action": "process_data",           // Required
+  "inputs": { "data": "example" },    // Optional
+  "outputs": { "result": "success" }, // Optional
+  "metadata": { "version": "1.0" },   // Optional
+  "workflow_id": "wf-123",            // Optional
+  "status": "success"                 // Optional
+}
+Response (201 Created):
+
+json
+Copy
+Edit
+{
+  "id": 123,
+  "agent_name": "my-agent",
+  "action": "process_data",
+  "timestamp": "2025-01-15T20:18:00Z",
+  "hash": "5d41402abc4b2a76b9719d911017c592",
+  "previous_hash": "7d793037a0760186574b0282f2f435e7",
+  "verified": true
+}
+✅ GET /logs — Retrieve audit logs with pagination
+Public
+
+Query Parameters:
+
+limit (integer) — Default: 50, Max: 100
+
+offset (integer) — Default: 0
+
+Note:
+If limit or offset are omitted, defaults will apply.
+
+Response (200 OK):
+
+json
+Copy
+Edit
+{
+  "logs": [
+    {
+      "id": 123,
+      "agent_name": "my-agent",
+      "action": "process_data",
+      "timestamp": "2025-01-15T20:18:00Z",
+      "status": "success",
+      "workflow_id": "wf-123"
+    }
+  ],
+  "total": 150,
+  "limit": 50,
+  "offset": 0
+}
+✅ GET /logs/{id} — Retrieve a specific audit log by ID
+Public
+
+Response (200 OK):
+
+json
+Copy
+Edit
+{
+  "id": 123,
+  "agent_name": "my-agent",
+  "action": "process_data",
+  "timestamp": "2025-01-15T20:18:00Z",
+  "inputs": { "data": "example" },
+  "outputs": { "result": "success" },
+  "metadata": { "version": "1.0" },
+  "workflow_id": "wf-123",
+  "status": "success",
+  "hash": "5d41402abc4b2a76b9719d911017c592",
+  "previous_hash": "7d793037a0760186574b0282f2f435e7",
+  "verified": true
+}
+✅ GET /verify — Verify hash chain integrity
+Public
+
+Response (200 OK):
+
+json
+Copy
+Edit
+{
+  "isValid": true,
+  "lastVerifiedHash": "5d41402abc4b2a76b9719d911017c592",
+  "totalLogs": 150,
+  "errorMessage": null
+}
+✅ GET /stats — Get account statistics and system health
+Requires Authentication
+
+Response (200 OK):
+
+json
+Copy
+Edit
+{
+  "totalLogs": 150,
+  "chainIntegrity": 100,
+  "latestHash": "5d41402abc4b2a76b9719d911017c592",
+  "genesisHash": "098f6bcd4621d373cade4e832627b4f6"
+}
+🔢 Status Codes
+Code	Meaning
+200	OK / Success
+201	Created (POST success)
+400	Bad Request (invalid input)
+401	Unauthorized (invalid/missing API key)
+404	Not Found
+500	Internal Server Error
+
+⚡️ SDK & Tools
+✅ Python SDK:
+
+bash
+Copy
+Edit
+pip install verifikio-sdk
+
+
+
+✅ Node.js SDK:
+
+bash
+Copy
+Edit
+npm install @verifikio/sdk
+
+
+🚧 Coming Soon
+Enhanced authentication (OAuth 2.0 and service accounts)
+
+Compliance reporting for SOC 2, ISO27001, GDPR
+
+Webhooks for real-time event streaming
+
+Advanced query filters and search
+
+👉 For questions or early adopter support, contact:
+📧 support@verifik.io
+

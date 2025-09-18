@@ -1,0 +1,51 @@
+~/workspace$ python main.py
+2025-07-17 17:28:33,081 - __main__ - INFO - Starting Verifik.io API testing application
+2025-07-17 17:28:33,081 - __main__ - INFO - Timestamp: 2025-07-17T17:28:33.081448
+2025-07-17 17:28:33,081 - verifik - INFO - Verifik client initialized with async mode
+2025-07-17 17:28:33,081 - __main__ - INFO - Verifik.io client initialized successfully
+2025-07-17 17:28:33,081 - __main__ - INFO - Test workflow ID: test_session_20250717_172833
+2025-07-17 17:28:33,081 - __main__ - INFO - Starting agent tasks...
+2025-07-17 17:28:33,081 - agents.agent1.agent1_data_processor - INFO - Starting agent1_data_processor tasks
+2025-07-17 17:28:33,197 - agents.agent2.agent2_security_monitor - INFO - Starting agent2_security_monitor tasks
+2025-07-17 17:28:33,309 - agents.agent1.agent1_data_processor - INFO - Logged startup event
+2025-07-17 17:28:33,324 - agents.agent2.agent2_security_monitor - INFO - Logged startup event
+2025-07-17 17:28:34,532 - agents.agent1.agent1_data_processor - INFO - Processed cust_001 - 13 records, 2.09MB
+2025-07-17 17:28:34,787 - agents.agent2.agent2_security_monitor - INFO - Scanned web_app - 10 vulnerabilities
+2025-07-17 17:28:34,824 - agents.agent1.agent1_data_processor - INFO - Processed cust_002 - 15 records, 1.05MB
+2025-07-17 17:28:34,828 - agents.agent2.agent2_security_monitor - INFO - Scanned database - 9 vulnerabilities
+2025-07-17 17:28:34,896 - agents.agent2.agent2_security_monitor - INFO - Scanned api_gateway - 7 vulnerabilities
+2025-07-17 17:28:35,062 - agents.agent1.agent1_data_processor - INFO - Processed cust_003 - 8 records, 4.47MB
+2025-07-17 17:28:36,217 - agents.agent1.agent1_data_processor - INFO - Validated 255 records, 0 invalid
+2025-07-17 17:28:36,338 - agents.agent2.agent2_security_monitor - INFO - Monitored app logs - 3 suspicious / 1992 events
+2025-07-17 17:28:36,379 - agents.agent2.agent2_security_monitor - INFO - Monitored db logs - 5 suspicious / 522 events
+2025-07-17 17:28:36,425 - agents.agent2.agent2_security_monitor - INFO - Monitored network logs - 2 suspicious / 1182 events
+2025-07-17 17:28:37,786 - agents.agent2.agent2_security_monitor - INFO - SOC2 compliance: 96%
+2025-07-17 17:28:37,815 - agents.agent1.agent1_data_processor - INFO - Generated summary report - 5 pages
+2025-07-17 17:28:37,824 - agents.agent2.agent2_security_monitor - INFO - ISO27001 compliance: 85%
+2025-07-17 17:28:37,854 - agents.agent1.agent1_data_processor - INFO - Generated detail report - 4 pages
+2025-07-17 17:28:38,625 - agents.agent1.agent1_data_processor - INFO - Cleanup completed - 8 files, 22.28MB freed
+2025-07-17 17:28:38,642 - agents.agent1.agent1_data_processor - INFO - Logged completion event
+2025-07-17 17:28:38,642 - agents.agent1.agent1_data_processor - INFO - agent1_data_processor completed all tasks successfully
+2025-07-17 17:28:39,812 - agents.agent2.agent2_security_monitor - INFO - Updated access_control policy - 3 rules
+2025-07-17 17:28:39,856 - agents.agent2.agent2_security_monitor - INFO - Updated data_protection policy - 2 rules
+2025-07-17 17:28:39,874 - agents.agent2.agent2_security_monitor - INFO - Logged completion event
+2025-07-17 17:28:39,875 - agents.agent2.agent2_security_monitor - INFO - agent2_security_monitor completed all tasks successfully
+2025-07-17 17:28:39,875 - __main__ - INFO - Agent agent1 completed successfully
+2025-07-17 17:28:39,875 - __main__ - INFO - Agent agent2 completed successfully
+2025-07-17 17:28:39,875 - __main__ - INFO - ==================================================
+2025-07-17 17:28:39,875 - __main__ - INFO - EXECUTION SUMMARY
+2025-07-17 17:28:39,875 - __main__ - INFO - ==================================================
+2025-07-17 17:28:39,875 - __main__ - INFO - Total agents: 2
+2025-07-17 17:28:39,875 - __main__ - INFO - Successful: 2
+2025-07-17 17:28:39,875 - __main__ - INFO - Failed: 0
+2025-07-17 17:28:39,875 - __main__ - INFO - Workflow ID: test_session_20250717_172833
+2025-07-17 17:28:39,875 - verifik - INFO - Calling stats endpoint with base_url: https://api.verifik.io/v1
+2025-07-17 17:28:39,914 - verifik - WARNING - SDK returned HTML, trying direct API call to /v1/stats
+2025-07-17 17:28:39,914 - verifik - INFO - Making direct HTTP call to: https://api.verifik.io/v1/stats
+2025-07-17 17:28:40,330 - __main__ - INFO - Total logs in account: 10
+2025-07-17 17:28:40,330 - __main__ - INFO - Chain integrity: 100%
+2025-07-17 17:28:40,331 - __main__ - INFO - API calls this session: 0
+2025-07-17 17:28:40,331 - __main__ - INFO - Active agents reported: 5
+2025-07-17 17:28:40,331 - __main__ - INFO - Early tester access: Yes
+2025-07-17 17:28:40,331 - verifik - INFO - Verifik client closed
+2025-07-17 17:28:40,331 - __main__ - INFO - Application completed successfully

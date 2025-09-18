@@ -1,0 +1,69 @@
+import express from 'express';
+import sgMail from '@sendgrid/mail';
+import { z } from 'zod';
+import db from './db';  // adjust to your db module
+import { generateApiKey, calculateTrialExpiry } from './utils';  // adjust paths as needed
+
+const router = express.Router();
+
+// Ensure this is set securely in your environment:
+sgMail.setApiKey(process.env.SENDGRID_API_KEY!);
+
+const emailSchema = z.object({
+  email: z.string().email()
+});
+
+router.post('/early-access', async (req, res) => {
+  try {
+    const parseResult = emailSchema.safeParse(req.body);
+    if (!parseResult.success) {
+      return res.status(400).json({ error: 'Invalid email format' });
+    }
+
+    const { email } = parseResult.data;
+
+    let user = await db.user.findUnique({ where: { email } });
+    let apiKey = user?.apiKey;
+
+    if (!user) {
+      apiKey = generateApiKey();
+
+      user = await db.user.create({
+        data: {
+          email,
+          apiKey,
+          earlyTester: true,
+          trialExpirationDate: calculateTrialExpiry(30)  // optional: 30-day trial expiry
+        }
+      });
+    }
+
+    // Send the welcome email:
+    await sgMail.send({
+      to: email,
+      from: 'noreply@yourdomain.com',  // must match authenticated domain/sender ID in SendGrid
+      subject: 'Welcome to Verifik.io — Your API key',
+      html: `
+        <h1>🎉 Welcome to Verifik.io</h1>
+        <p>Thanks for signing up for early access!</p>
+        <p>Your API key:</p>
+        <pre style="background: #f4f4f4; padding: 8px; border-radius: 4px;">${apiKey}</pre>
+        <p>Quick links:</p>
+        <ul>
+          <li><a href="https://your-domain.com/dashboard">Dashboard</a></li>
+          <li><a href="https://your-domain.com/docs">API Docs</a></li>
+          <li><a href="https://your-domain.com/sdk">SDKs</a></li>
+        </ul>
+        <p>If you have questions, contact <a href="mailto:support@yourdomain.com">support@yourdomain.com</a></p>
+      `
+    });
+
+    return res.status(200).json({ message: 'Welcome email sent successfully!' });
+
+  } catch (err) {
+    console.error('Error in /early-access', err);
+    return res.status(500).json({ error: 'Something went wrong. Please try again later.' });
+  }
+});
+
+export default router;

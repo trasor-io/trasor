@@ -1,0 +1,105 @@
+Detailed Rename & Cleanup Checklist for Trasor.io inside Replit
+📦 Objective:
+Rename all occurrences of verifik/verifik.io to trasor/trasor.io, update support emails, and prepare SDKs for re-publish.
+
+🔹 Step 1: Global search and replace
+1️⃣ Do a case-sensitive search in Replit workspace for these strings and replace as follows:
+🔍 Find	🔄 Replace with
+verifik.io	trasor.io
+support@verifik.io	support@trasor.io
+verifik-sdk	trasor-sdk (only in SDK repos!)
+verifik	trasor (only when referring to project names or URLs, not where it may exist in unrelated context)
+Verifik	Trasor
+VERIFIK	TRASOR
+
+🔹 Step 2: Update environment variables
+✅ In .env, .env.example, and anywhere config constants appear:
+
+API_URL=https://verifik.io → API_URL=https://trasor.io
+
+🔹 Step 3: Update React dashboard branding
+✅ In index.html / public folder:
+
+<title>Verifik.io → <title>Trasor.io
+
+Replace any old favicon or logos if present (optional: prepare a basic new logo file).
+
+✅ Check footer or UI text:
+
+Ensure any Verifik.io references now show Trasor.io.
+
+Update any mailto:support@verifik.io links to support@trasor.io.
+
+🔹 Step 4: Backend API updates
+✅ Confirm Express.js config:
+
+If API URL prefixes still reference verifik.io anywhere in CORS configs, logging, etc. → update to trasor.io.
+
+🔹 Step 5: SDK updates
+For Node.js SDK (npm):
+
+Check package.json:
+
+"name": "@trasor/sdk"
+
+"description": "Trasor.io SDK"
+
+"author": "support@trasor.io"
+
+"homepage": "https://trasor.io"
+
+Search code for hardcoded verifik.io endpoints:
+
+Replace with trasor.io.
+
+Replace VerifikClient (class name) → TrasorClient if desired.
+
+Bump version:
+
+1.x.x → 2.0.0 (breaking rename)
+
+For Python SDK (PyPI):
+
+Check setup.py / pyproject.toml:
+
+name="trasor-sdk"
+
+author_email="support@trasor.io"
+
+url="https://trasor.io"
+
+Replace API base URLs in client code.
+
+Bump version: 2.0.0.
+
+🔹 Step 6: Deprecation notices for old SDKs
+✅ Add a notice at the top of README.md in old SDK repos:
+
+pgsql
+Copy
+Edit
+⚠️ DEPRECATED: This SDK was for Verifik.io and is no longer maintained.
+Please upgrade to `trasor-sdk` available on npm and PyPI for Trasor.io support.
+✅ (Optional) Publish a 1.x.x patch version that warns at runtime:
+
+Node:
+
+js
+Copy
+Edit
+console.warn("This SDK is deprecated. Please migrate to trasor-sdk.");
+Python:
+
+python
+Copy
+Edit
+import warnings
+warnings.warn("This SDK is deprecated. Please migrate to trasor-sdk.", DeprecationWarning)
+🔹 Step 7: README.md and docs sweep
+✅ Update all README.md files:
+
+Change project name: Verifik.io → Trasor.io
+
+Update URLs
+
+Check badge links, shields.io URLs, repo URLs etc.

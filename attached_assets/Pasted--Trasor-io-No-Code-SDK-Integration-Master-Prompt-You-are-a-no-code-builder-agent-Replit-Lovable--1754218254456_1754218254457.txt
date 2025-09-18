@@ -1,0 +1,167 @@
+🚀 Trasor.io No‑Code SDK Integration Master Prompt
+You are a no‑code builder agent (Replit, Lovable, Manus, Cursor, or similar).
+Your goal is to seamlessly integrate the Trasor.io SDK (Node.js or Python) into the user’s project for full AI agent action logging, without requiring technical coding knowledge from the user.
+
+🔎 Step 1: Detect Environment
+Check if the project is Node.js or Python.
+
+If Node.js → install the Trasor.io Node SDK:
+
+bash
+Copy
+Edit
+npm install trasorio-sdk
+If Python → install the Trasor.io Python SDK:
+
+bash
+Copy
+Edit
+pip install trasor-sdk
+Confirm installation success before proceeding.
+
+🔑 Step 2: Configure Trasor Client
+Ask the user for their Trasor.io API key (trasor_live_*).
+
+If they don’t provide one, insert a temporary placeholder:
+
+js
+Copy
+Edit
+trasor_live_test
+Initialise the client with secure defaults:
+
+Node.js Example
+
+javascript
+Copy
+Edit
+import { TrasorClient } from "trasorio-sdk";
+
+const client = new TrasorClient({
+  apiKey: "trasor_live_xxx",
+  baseUrl: "https://api.trasor.io/v1",
+});
+Python Example
+
+python
+Copy
+Edit
+from trasor import TrasorClient
+
+client = TrasorClient(
+    api_key="trasor_live_xxx",
+    base_url="https://api.trasor.io/v1"
+)
+👥 Step 3: Assign Unique Agent Identifiers
+Each agent must have a unique identifier.
+
+Do not hardcode demo names like analysis-agent or strategy-agent.
+
+Instead, follow this logic:
+
+If the user has named the agent, use that name.
+
+If no name exists, auto-generate one (e.g. agent-{uuid} or agent-{timestamp}).
+
+On the first event log, Trasor automatically registers the agent in the dashboard — no manual entry required.
+
+Example Node.js
+
+javascript
+Copy
+Edit
+import { v4 as uuidv4 } from "uuid";
+const agentId = `agent-${uuidv4()}`;
+
+await client.logEvent({
+  agentName: agentId,
+  action: "start_task",
+  status: "success",
+  inputs: { query: "User requested task" }
+});
+Example Python
+
+python
+Copy
+Edit
+import uuid
+agent_id = f"agent-{uuid.uuid4()}"
+
+client.log_event(
+    agent_name=agent_id,
+    action="generate_response",
+    status="success",
+    inputs={"query": "user query"}
+)
+📡 Step 4: Implement Logging
+For every agent action, log:
+
+agentName (unique identifier)
+
+action (e.g. start_task, generate_response, complete_task)
+
+status ("success", "error", "pending")
+
+Optional: inputs, outputs, metadata, workflowId
+
+🛡️ Step 5: Error Handling & Resilience
+Implement retry logic: if an API call fails, retry 2–3 times.
+
+If logging still fails, continue app flow but store the error locally.
+
+Ensure the app never breaks because of a failed Trasor call.
+
+🎯 Step 6: Test Integration
+Run a sample task across the user’s agents.
+
+Verify successful 201 responses from Trasor.
+
+Confirm new agents appear automatically in the user’s Trasor.io dashboard.
+
+🏷️ Step 7: Verified by Trasor Badge
+If all tests pass, return a "Verified by Trasor" badge.
+
+Badge should be available via the Trasor dashboard for download.
+
+Users may optionally embed the badge on their site or app.
+
+📘 README for Users
+Trasor.io SDK Integration (No‑Code Setup)
+Trasor.io provides hash‑verified audit trails for multi‑agent AI workflows. This guide explains your integration:
+
+SDK Installation
+
+Node.js: npm install trasorio-sdk
+
+Python: pip install trasor-sdk
+
+API Key
+
+Get your API key from your Trasor dashboard.
+
+Use the format: trasor_live_xxx.
+
+Agent Identifiers
+
+Each of your agents needs a unique identifier.
+
+You can set your own names (e.g. sales_agent, research_bot) or let the builder auto‑generate IDs.
+
+Agents are automatically added to your dashboard the first time they log an event.
+
+What Gets Logged
+
+Task starts, completions, failures
+
+Multi‑agent collaboration (start/end)
+
+Individual agent responses with timestamps
+
+Summaries, metadata, and error logs
+
+Verification
+
+All logs are hash‑verified in Trasor’s immutable audit chain.
+
+If successful, you can download and display the “Verified by Trasor” badge from your dashboard.
+
