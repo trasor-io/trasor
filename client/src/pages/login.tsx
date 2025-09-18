@@ -8,10 +8,11 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Loader2, Shield, ArrowLeft } from "lucide-react";
+import { Loader2, Shield, ArrowLeft, CheckCircle, Lock, Activity } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { apiRequest } from "@/lib/queryClient";
 import BackToTop from "@/components/BackToTop";
+import aiAntivirusImage from "@assets/generated_images/AI_antivirus_dashboard_interface_84e595b5.png";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
@@ -77,95 +78,159 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-[#02115e3d]">
-      <Card className="w-full max-w-md">
-        <CardHeader className="space-y-1">
+    <div className="min-h-screen flex">
+      {/* Left side - AI Antivirus Branding */}
+      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 relative overflow-hidden">
+        <div className="absolute inset-0 bg-black/20"></div>
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-60"
+          style={{ backgroundImage: `url(${aiAntivirusImage})` }}
+        ></div>
+        <div className="relative z-10 flex flex-col justify-center p-12 text-white">
+          <div className="max-w-md">
+            <div className="flex items-center gap-3 mb-6">
+              <Shield className="h-8 w-8 text-green-400" />
+              <span className="text-2xl font-bold">Trasor.io</span>
+            </div>
+            <h1 className="text-4xl font-bold mb-4">
+              The World's First
+              <span className="text-green-400 block">AI Antivirus Engine</span>
+            </h1>
+            <p className="text-lg text-blue-100 mb-8">
+              Advanced threat detection and governance for your AI workflows
+            </p>
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <CheckCircle className="h-5 w-5 text-green-400" />
+                <span>Real-time AI threat detection</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Lock className="h-5 w-5 text-green-400" />
+                <span>Enterprise-grade security</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Activity className="h-5 w-5 text-green-400" />
+                <span>Comprehensive audit trails</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Right side - Login Form */}
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 bg-gray-50 dark:bg-gray-900">
+        <div className="w-full max-w-md">
           <Button 
             variant="ghost" 
             size="sm" 
-            className="w-fit -mt-2 -ml-2 mb-2"
+            className="mb-6 lg:hidden"
             onClick={() => setLocation("/")}
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back
           </Button>
-          <div className="flex items-center gap-2">
-            <Shield className="h-6 w-6 text-primary" />
-            <CardTitle className="text-2xl font-bold">Welcome back</CardTitle>
+          
+          <div className="lg:hidden mb-8 text-center">
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <Shield className="h-6 w-6 text-primary" />
+              <span className="text-xl font-bold">Trasor.io</span>
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">AI Antivirus Platform</h2>
           </div>
-          <CardDescription>
-            {selectedPlan && selectedPlan !== 'free' 
-              ? `Sign in to continue with your ${selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1)} plan`
-              : "Sign in to your Trasor.io account"
-            }
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                      <Input 
-                        type="email" 
-                        placeholder="john@example.com" 
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
 
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Password</FormLabel>
-                    <FormControl>
-                      <Input type="password" placeholder="••••••••" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              {error && (
-                <Alert variant="destructive">
-                  <AlertDescription>{error}</AlertDescription>
-                </Alert>
-              )}
-
-              <Button 
-                type="submit" 
-                className="w-full" 
-                disabled={loginMutation.isPending}
-              >
-                {loginMutation.isPending ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Signing in...
-                  </>
-                ) : (
-                  "Sign In"
-                )}
-              </Button>
-
-              <div className="text-center text-sm text-muted-foreground">
-                Don't have an account?{" "}
-                <a href={`/register${selectedPlan ? `?plan=${selectedPlan}` : ''}`} className="text-primary hover:underline">
-                  Create one
-                </a>
+          <Card className="border-none shadow-xl bg-white dark:bg-gray-800">
+            <CardHeader className="space-y-1 pb-6">
+              <div className="hidden lg:flex items-center gap-2 mb-2">
+                <Shield className="h-6 w-6 text-primary" />
+                <span className="font-semibold text-gray-600 dark:text-gray-300">Trasor.io</span>
               </div>
-            </form>
-          </Form>
-        </CardContent>
-      </Card>
+              <CardTitle className="text-2xl font-bold text-gray-900 dark:text-white">
+                Welcome back
+              </CardTitle>
+              <CardDescription className="text-gray-600 dark:text-gray-400">
+                {selectedPlan && selectedPlan !== 'free' 
+                  ? `Sign in to continue with your ${selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1)} plan`
+                  : "Sign in to your AI security dashboard"
+                }
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-700 dark:text-gray-300">Email</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="email" 
+                            placeholder="john@example.com" 
+                            className="h-11 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="password"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-700 dark:text-gray-300">Password</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="password" 
+                            placeholder="••••••••" 
+                            className="h-11 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600"
+                            {...field} 
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {error && (
+                    <Alert variant="destructive">
+                      <AlertDescription>{error}</AlertDescription>
+                    </Alert>
+                  )}
+
+                  <Button 
+                    type="submit" 
+                    className="w-full h-11 bg-blue-600 hover:bg-blue-700 text-white font-medium" 
+                    disabled={loginMutation.isPending}
+                  >
+                    {loginMutation.isPending ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Signing in...
+                      </>
+                    ) : (
+                      "Sign In to Dashboard"
+                    )}
+                  </Button>
+
+                  <div className="text-center text-sm text-gray-600 dark:text-gray-400">
+                    Don't have an account?{" "}
+                    <a 
+                      href={`/register${selectedPlan ? `?plan=${selectedPlan}` : ''}`} 
+                      className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 font-medium hover:underline"
+                    >
+                      Create one
+                    </a>
+                  </div>
+                </form>
+              </Form>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
       <BackToTop />
     </div>
   );

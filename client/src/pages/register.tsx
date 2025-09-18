@@ -8,10 +8,11 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Loader2, Shield, ArrowLeft } from "lucide-react";
+import { Loader2, Shield, ArrowLeft, Zap, Users, Database, CheckCircle2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { apiRequest } from "@/lib/queryClient";
 import BackToTop from "@/components/BackToTop";
+import aiGovernanceImage from "@assets/generated_images/AI_governance_security_concept_f1273a44.png";
 
 const registerSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
@@ -86,144 +87,223 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-[#00087030]">
-      <Card className="w-full max-w-md">
-        <CardHeader className="space-y-1">
+    <div className="min-h-screen flex">
+      {/* Left side - AI Governance Branding */}
+      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-green-950 via-green-900 to-green-800 relative overflow-hidden">
+        <div className="absolute inset-0 bg-black/20"></div>
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-60"
+          style={{ backgroundImage: `url(${aiGovernanceImage})` }}
+        ></div>
+        <div className="relative z-10 flex flex-col justify-center p-12 text-white">
+          <div className="max-w-md">
+            <div className="flex items-center gap-3 mb-6">
+              <Shield className="h-8 w-8 text-blue-400" />
+              <span className="text-2xl font-bold">Trasor.io</span>
+            </div>
+            <h1 className="text-4xl font-bold mb-4">
+              Enterprise AI
+              <span className="text-blue-400 block">Governance & Security</span>
+            </h1>
+            <p className="text-lg text-green-100 mb-8">
+              Join thousands of teams protecting their AI workflows with advanced security
+            </p>
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <Zap className="h-5 w-5 text-blue-400" />
+                <span>Instant AI threat detection</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Users className="h-5 w-5 text-blue-400" />
+                <span>Role-based access controls</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Database className="h-5 w-5 text-blue-400" />
+                <span>Complete audit compliance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Right side - Register Form */}
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 bg-gray-50 dark:bg-gray-900">
+        <div className="w-full max-w-md">
           <Button 
             variant="ghost" 
             size="sm" 
-            className="w-fit -mt-2 -ml-2 mb-2"
+            className="mb-6 lg:hidden"
             onClick={() => setLocation("/")}
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back
           </Button>
-          <div className="flex items-center gap-2">
-            <Shield className="h-6 w-6 text-primary" />
-            <CardTitle className="text-2xl font-bold">Create your account</CardTitle>
+          
+          <div className="lg:hidden mb-8 text-center">
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <Shield className="h-6 w-6 text-primary" />
+              <span className="text-xl font-bold">Trasor.io</span>
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">AI Security Platform</h2>
           </div>
-          <CardDescription>
-            {selectedPlan && selectedPlan !== 'free' 
-              ? `Sign up to continue with your ${selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1)} plan (7-day free trial)`
-              : "Start building trust into your AI workflows"
-            }
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <FormField
-                control={form.control}
-                name="fullName"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Full Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="John Doe" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
 
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email Address</FormLabel>
-                    <FormControl>
-                      <Input 
-                        type="email" 
-                        placeholder="john@example.com" 
-                        {...field}
-                        onChange={(e) => field.onChange(e.target.value.toLowerCase())}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Password</FormLabel>
-                    <FormControl>
-                      <Input type="password" placeholder="••••••••" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="confirmPassword"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Confirm Password</FormLabel>
-                    <FormControl>
-                      <Input type="password" placeholder="••••••••" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="promoCode"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Promo Code (Optional)</FormLabel>
-                    <FormControl>
-                      <Input 
-                        placeholder="Enter promo code" 
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      Have a promo code? Enter it for 30 days of beta access.
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              {error && (
-                <Alert variant="destructive">
-                  <AlertDescription>{error}</AlertDescription>
-                </Alert>
-              )}
-
-              <Button 
-                type="submit" 
-                className="w-full" 
-                disabled={registerMutation.isPending}
-              >
-                {registerMutation.isPending ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Creating account...
-                  </>
-                ) : (
-                  "Create Account"
-                )}
-              </Button>
-
-              <div className="text-center text-sm text-muted-foreground">
-                Already have an account?{" "}
-                <a href={`/login${selectedPlan ? `?plan=${selectedPlan}` : ''}`} className="text-primary hover:underline">
-                  Sign in
-                </a>
+          <Card className="border-none shadow-xl bg-white dark:bg-gray-800">
+            <CardHeader className="space-y-1 pb-6">
+              <div className="hidden lg:flex items-center gap-2 mb-2">
+                <Shield className="h-6 w-6 text-primary" />
+                <span className="font-semibold text-gray-600 dark:text-gray-300">Trasor.io</span>
               </div>
-            </form>
-          </Form>
-        </CardContent>
-      </Card>
+              <CardTitle className="text-2xl font-bold text-gray-900 dark:text-white">
+                Create your account
+              </CardTitle>
+              <CardDescription className="text-gray-600 dark:text-gray-400">
+                {selectedPlan && selectedPlan !== 'free' 
+                  ? `Start your ${selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1)} plan with a 7-day free trial`
+                  : "Start protecting your AI workflows today"
+                }
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                  <FormField
+                    control={form.control}
+                    name="fullName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-700 dark:text-gray-300">Full Name</FormLabel>
+                        <FormControl>
+                          <Input 
+                            placeholder="John Doe" 
+                            className="h-11 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600"
+                            {...field} 
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-700 dark:text-gray-300">Email Address</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="email" 
+                            placeholder="john@example.com" 
+                            className="h-11 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600"
+                            {...field}
+                            onChange={(e) => field.onChange(e.target.value.toLowerCase())}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="password"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-gray-700 dark:text-gray-300">Password</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="password" 
+                              placeholder="••••••••" 
+                              className="h-11 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600"
+                              {...field} 
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="confirmPassword"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-gray-700 dark:text-gray-300">Confirm Password</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="password" 
+                              placeholder="••••••••" 
+                              className="h-11 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600"
+                              {...field} 
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <FormField
+                    control={form.control}
+                    name="promoCode"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-700 dark:text-gray-300">Promo Code (Optional)</FormLabel>
+                        <FormControl>
+                          <Input 
+                            placeholder="Enter promo code" 
+                            className="h-11 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormDescription className="text-gray-500 dark:text-gray-400">
+                          Have a promo code? Get 30 days of beta access.
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {error && (
+                    <Alert variant="destructive">
+                      <AlertDescription>{error}</AlertDescription>
+                    </Alert>
+                  )}
+
+                  <Button 
+                    type="submit" 
+                    className="w-full h-11 bg-green-600 hover:bg-green-700 text-white font-medium" 
+                    disabled={registerMutation.isPending}
+                  >
+                    {registerMutation.isPending ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Creating account...
+                      </>
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <CheckCircle2 className="h-4 w-4" />
+                        Create Account - Free Trial
+                      </div>
+                    )}
+                  </Button>
+
+                  <div className="text-center text-sm text-gray-600 dark:text-gray-400">
+                    Already have an account?{" "}
+                    <a 
+                      href={`/login${selectedPlan ? `?plan=${selectedPlan}` : ''}`} 
+                      className="text-green-600 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300 font-medium hover:underline"
+                    >
+                      Sign in
+                    </a>
+                  </div>
+                </form>
+              </Form>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
       <BackToTop />
     </div>
   );
