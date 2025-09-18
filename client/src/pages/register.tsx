@@ -8,7 +8,7 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Loader2, Shield, ArrowLeft, Zap, Users, Database, CheckCircle2 } from "lucide-react";
+import { Loader2, Shield, ArrowLeft, Zap, Users, Database, CheckCircle2, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { apiRequest } from "@/lib/queryClient";
 import BackToTop from "@/components/BackToTop";
@@ -31,6 +31,8 @@ export default function RegisterPage() {
   const [, setLocation] = useLocation();
   const [error, setError] = useState<string | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { registerMutation } = useAuth();
 
   // Get plan from URL parameters
@@ -212,12 +214,29 @@ export default function RegisterPage() {
                         <FormItem>
                           <FormLabel className="text-gray-700 dark:text-gray-300">Password</FormLabel>
                           <FormControl>
-                            <Input 
-                              type="password" 
-                              placeholder="••••••••" 
-                              className="h-11 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600"
-                              {...field} 
-                            />
+                            <div className="relative">
+                              <Input 
+                                type={showPassword ? "text" : "password"} 
+                                placeholder="••••••••" 
+                                className="h-11 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 pr-10"
+                                {...field} 
+                                data-testid="input-password"
+                              />
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                                onClick={() => setShowPassword(!showPassword)}
+                                data-testid="button-toggle-password"
+                              >
+                                {showPassword ? (
+                                  <EyeOff className="h-4 w-4 text-gray-500" />
+                                ) : (
+                                  <Eye className="h-4 w-4 text-gray-500" />
+                                )}
+                              </Button>
+                            </div>
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -231,12 +250,29 @@ export default function RegisterPage() {
                         <FormItem>
                           <FormLabel className="text-gray-700 dark:text-gray-300">Confirm Password</FormLabel>
                           <FormControl>
-                            <Input 
-                              type="password" 
-                              placeholder="••••••••" 
-                              className="h-11 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600"
-                              {...field} 
-                            />
+                            <div className="relative">
+                              <Input 
+                                type={showConfirmPassword ? "text" : "password"} 
+                                placeholder="••••••••" 
+                                className="h-11 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 pr-10"
+                                {...field} 
+                                data-testid="input-confirm-password"
+                              />
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                data-testid="button-toggle-confirm-password"
+                              >
+                                {showConfirmPassword ? (
+                                  <EyeOff className="h-4 w-4 text-gray-500" />
+                                ) : (
+                                  <Eye className="h-4 w-4 text-gray-500" />
+                                )}
+                              </Button>
+                            </div>
                           </FormControl>
                           <FormMessage />
                         </FormItem>
