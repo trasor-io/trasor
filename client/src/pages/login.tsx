@@ -12,7 +12,7 @@ import { Loader2, Shield, ArrowLeft, CheckCircle, Lock, Activity, Eye, EyeOff } 
 import { useAuth } from "@/hooks/use-auth";
 import { apiRequest } from "@/lib/queryClient";
 import BackToTop from "@/components/BackToTop";
-import aiAntivirusImage from "@assets/generated_images/AI_antivirus_dashboard_interface_84e595b5.png";
+import aiAntivirusImage from "@assets/generated_images/AI_security_dashboard_background_86428ece.png";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
