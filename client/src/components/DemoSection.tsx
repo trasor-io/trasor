@@ -21,8 +21,8 @@ const demoSteps = [
     icon: Shield,
     title: "3. AI Antivirus Protection",
     description: "Monitor prompt injection attempts, role-based access violations, and security anomalies with our AI-powered threat detection.",
-    screenshotAlt: "Trasor.io security features page showing AI antivirus dashboard with threat detection and prompt injection scanning",
-    screenshotSrc: "/screenshots/dashboard-page.png"
+    screenshotAlt: "Trasor.io AI Antivirus Dashboard showing security status, alert distribution, threat categories, and real-time monitoring",
+    screenshotSrc: "/screenshots/ai-antivirus-dashboard.png"
   },
   {
     icon: Code,
@@ -36,7 +36,7 @@ const demoSteps = [
     title: "5. Scale with Confidence",
     description: "Choose from flexible pricing tiers designed for teams of all sizes, from startups to enterprise deployments.",
     screenshotAlt: "Trasor.io pricing page displaying different plans from free tier to enterprise with feature comparisons",
-    screenshotSrc: "/screenshots/final-home-page.png"
+    screenshotSrc: "/screenshots/pricing-page.png"
   }
 ];
 
