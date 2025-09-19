@@ -28,8 +28,8 @@ const demoSteps = [
     icon: Code,
     title: "4. Simple Integration",
     description: "Add our Python or Node.js SDK to your AI agents in minutes. One line of code starts logging immutable audit trails.",
-    screenshotAlt: "Trasor.io API documentation showing Python and Node.js SDK integration examples with code snippets",
-    screenshotSrc: "/screenshots/login-page.png"
+    screenshotAlt: "Trasor.io SDK documentation showing Python and Node.js installation commands with pip and npm, version compatibility, and quick start guide",
+    screenshotSrc: "/screenshots/sdk-integration.png"
   },
   {
     icon: BarChart3,
