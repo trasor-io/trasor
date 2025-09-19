@@ -1,6 +1,8 @@
-import { UserPlus, Eye, Shield, Code, BarChart3, ArrowRight } from "lucide-react";
+import { UserPlus, Eye, Shield, Code, BarChart3, ArrowRight, X, ZoomIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Link } from "wouter";
+import { useState } from "react";
 
 const demoSteps = [
   {
@@ -41,6 +43,8 @@ const demoSteps = [
 ];
 
 export default function DemoSection() {
+  const [selectedScreenshot, setSelectedScreenshot] = useState<number | null>(null);
+
   return (
     <section className="py-20 bg-white" data-testid="demo-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -134,19 +138,26 @@ export default function DemoSection() {
               {/* Screenshot */}
               <div className="flex-1 w-full">
                 <div 
-                  className="relative rounded-lg overflow-hidden shadow-lg border border-neutral-200 bg-white dark:bg-gray-800 dark:border-gray-700 transition-shadow hover:shadow-xl"
+                  className="relative rounded-lg overflow-hidden shadow-lg border border-neutral-200 bg-white dark:bg-gray-800 dark:border-gray-700 transition-all duration-200 cursor-pointer hover:shadow-xl hover:scale-[1.02] group"
                   data-testid={`demo-screenshot-${index + 1}`}
+                  onClick={() => setSelectedScreenshot(index)}
+                  title={`Click to view ${step.title} in full size`}
                 >
                   <img
                     src={step.screenshotSrc}
                     alt={step.screenshotAlt}
-                    className="w-full h-auto object-cover"
+                    className="w-full h-auto object-cover transition-opacity group-hover:opacity-90"
                     loading="lazy"
                     style={{ maxHeight: '400px', objectFit: 'cover' }}
                   />
                   
+                  {/* Zoom indicator */}
+                  <div className="absolute top-3 right-3 w-8 h-8 bg-black/50 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <ZoomIn className="w-4 h-4 text-white" />
+                  </div>
+                  
                   {/* Corner indicator */}
-                  <div className="absolute top-3 right-3 w-3 h-3 bg-accent rounded-full opacity-75 shadow-sm"></div>
+                  <div className="absolute top-3 left-3 w-3 h-3 bg-accent rounded-full opacity-75 shadow-sm"></div>
                 </div>
               </div>
             </div>
@@ -201,6 +212,37 @@ export default function DemoSection() {
           </div>
         </div>
       </div>
+
+      {/* Screenshot Lightbox Modal */}
+      <Dialog open={selectedScreenshot !== null} onOpenChange={() => setSelectedScreenshot(null)}>
+        <DialogContent className="max-w-6xl w-[95vw] h-[90vh] p-0 overflow-hidden">
+          <DialogHeader className="absolute top-4 left-4 z-10 bg-black/50 rounded-lg p-2">
+            <DialogTitle className="text-white text-sm font-medium">
+              {selectedScreenshot !== null ? demoSteps[selectedScreenshot].title : ''}
+            </DialogTitle>
+          </DialogHeader>
+          
+          <Button
+            variant="outline"
+            size="icon"
+            className="absolute top-4 right-4 z-10 bg-black/50 border-white/20 text-white hover:bg-black/70"
+            onClick={() => setSelectedScreenshot(null)}
+          >
+            <X className="h-4 w-4" />
+          </Button>
+          
+          {selectedScreenshot !== null && (
+            <div className="w-full h-full flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+              <img
+                src={demoSteps[selectedScreenshot].screenshotSrc}
+                alt={demoSteps[selectedScreenshot].screenshotAlt}
+                className="max-w-full max-h-full object-contain"
+                style={{ maxHeight: '85vh' }}
+              />
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
