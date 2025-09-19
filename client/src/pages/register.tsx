@@ -151,9 +151,20 @@ export default function RegisterPage() {
 
           <Card className="border-none shadow-xl bg-white dark:bg-gray-800">
             <CardHeader className="space-y-1 pb-6">
-              <div className="hidden lg:flex items-center gap-2 mb-2">
-                <Shield className="h-6 w-6 text-primary" />
-                <span className="font-semibold text-gray-600 dark:text-gray-300">Trasor.io</span>
+              <div className="hidden lg:flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2">
+                  <Shield className="h-6 w-6 text-primary" />
+                  <span className="font-semibold text-gray-600 dark:text-gray-300">Trasor.io</span>
+                </div>
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={() => setLocation("/")}
+                  className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                >
+                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  Back to Home
+                </Button>
               </div>
               <CardTitle className="text-2xl font-bold text-gray-900 dark:text-white">
                 Create your account
