@@ -14,8 +14,8 @@ const demoSteps = [
     icon: Eye,
     title: "2. Instant Dashboard Access",
     description: "View your real-time audit trail with cryptographic integrity verification, activity timelines, and threat detection alerts.",
-    screenshotAlt: "Trasor.io dashboard displaying audit logs, chain integrity status, and real-time monitoring widgets",
-    screenshotSrc: "/screenshots/dashboard-page.png"
+    screenshotAlt: "Trasor.io dashboard overview showing total logs, 100% chain integrity, recent audit trail with agent activities, and 7-day verification history",
+    screenshotSrc: "/screenshots/dashboard-overview.png"
   },
   {
     icon: Shield,
